@@ -1270,6 +1270,9 @@ function renderHistoryPage() {
 
   appContainer.innerHTML = `
     <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-6">
+      <a href="#/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors w-fit">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+      </a>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">Paste History</h1>
@@ -1329,7 +1332,10 @@ window.clearAllHistory = () => {
 // 16. Info Pages (Features, Security, FAQ, Support, Feedback)
 function renderFeaturesPage() {
   appContainer.innerHTML = `
-    <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-10">
+    <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-8">
+      <a href="#/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors w-fit">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+      </a>
       <div class="text-center">
         <h1 class="text-3xl font-extrabold text-primary tracking-tight">Product Features</h1>
         <p class="text-sm text-secondary mt-1">Simple. Secure. Built with premium speed.</p>
@@ -1391,7 +1397,10 @@ function renderFeaturesPage() {
 
 function renderSecurityPage() {
   appContainer.innerHTML = `
-    <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-10">
+    <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-8">
+      <a href="#/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors w-fit">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+      </a>
       <div class="text-center">
         <h1 class="text-3xl font-extrabold text-primary tracking-tight">Security & Privacy</h1>
         <p class="text-sm text-secondary mt-1">Zero-Knowledge client-side encryption specification.</p>
@@ -1438,7 +1447,10 @@ function renderFAQPage() {
   ];
 
   appContainer.innerHTML = `
-    <div class="max-w-3xl w-full mx-auto animate-fade-in flex flex-col gap-10">
+    <div class="max-w-3xl w-full mx-auto animate-fade-in flex flex-col gap-8">
+      <a href="#/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors w-fit">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+      </a>
       <div class="text-center">
         <h1 class="text-3xl font-extrabold text-primary tracking-tight">Frequently Asked Questions</h1>
         <p class="text-sm text-secondary mt-1">Got questions? We have answers.</p>
@@ -1460,6 +1472,9 @@ function renderFAQPage() {
 function renderFeedbackPage() {
   appContainer.innerHTML = `
     <div class="max-w-md w-full mx-auto animate-fade-in flex flex-col gap-6">
+      <a href="#/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors w-fit">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+      </a>
       <div class="text-center">
         <h1 class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">Send Feedback</h1>
         <p class="text-sm text-secondary mt-1">Spotted a bug? Want a feature? Tell us about it.</p>
@@ -1534,6 +1549,9 @@ function renderFeedbackPage() {
 function renderSupportPage() {
   appContainer.innerHTML = `
     <div class="max-w-2xl w-full mx-auto text-center animate-fade-in flex flex-col gap-8 items-center">
+      <a href="#/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-primary transition-colors w-fit self-start">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Home
+      </a>
       <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shadow-inner-glow">
         <i data-lucide="heart" class="w-8 h-8 fill-current"></i>
       </div>
