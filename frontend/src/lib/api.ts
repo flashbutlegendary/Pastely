@@ -7,7 +7,7 @@ import {
   ApiErrorCode
 } from '../types/paste';
 
-const BASE_URL = import.meta.env.DEV ? '' : ''; // In dev, Vite proxies /api to localhost:8787. In prod, same origin.
+const BASE_URL = import.meta.env.DEV ? '' : 'https://pastely.iamflashgamer.workers.dev';
 
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
