@@ -19,9 +19,235 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind & Lucide CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QR Code Library CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+            },
+            colors: {
+              brand: {
+                50:  '#f0f4ff',
+                100: '#e0e9ff',
+                200: '#c0d0ff',
+                300: '#93acff',
+                400: '#6480ff',
+                500: '#4158f5',
+                600: '#3040e8',
+                700: '#2530cc',
+                800: '#2029a6',
+                900: '#1e2682',
+                950: '#141855',
+              },
+              surface: {
+                0:   '#0a0b0f',
+                50:  '#0d0e14',
+                100: '#111219',
+                200: '#16181f',
+                300: '#1c1e27',
+                400: '#22252f',
+                500: '#2a2d39',
+                600: '#383b4a',
+                700: '#484c5e',
+                800: '#6b7088',
+                900: '#9498b0',
+                950: '#c4c7d8',
+              },
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#0a0b0f]">
-    <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
+  <body class="bg-[#0a0b0f] text-[#f0f1f5] font-sans min-h-screen flex flex-col page-bg transition-colors duration-200">
+    
+    <!-- Navbar -->
+    <nav id="main-nav" class="sticky top-0 z-40 w-full bg-transparent transition-all duration-300">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <div class="flex items-center">
+            <a href="#/" class="flex items-center gap-2.5 group">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white shadow-glow-sm transition-transform duration-200 group-hover:scale-105">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-5 h-5 fill-current">
+                  <rect x="9" y="7" width="14" height="2.5" rx="1.25" opacity="0.9"/>
+                  <rect x="9" y="12" width="10" height="2.5" rx="1.25" opacity="0.7"/>
+                  <rect x="9" y="17" width="12" height="2.5" rx="1.25" opacity="0.8"/>
+                  <rect x="9" y="22" width="8" height="2.5" rx="1.25" opacity="0.5"/>
+                </svg>
+              </div>
+              <span class="text-lg font-bold tracking-tight text-primary">
+                Pastely
+              </span>
+            </a>
+          </div>
+
+          <div class="hidden md:flex items-center gap-6" id="nav-links-desktop">
+            <a href="#/features" class="nav-link text-xs font-semibold text-secondary hover:text-primary transition-colors">Features</a>
+            <a href="#/security" class="nav-link text-xs font-semibold text-secondary hover:text-primary transition-colors">Security</a>
+            <a href="#/faq" class="nav-link text-xs font-semibold text-secondary hover:text-primary transition-colors">FAQ</a>
+            <a href="#/feedback" class="nav-link text-xs font-semibold text-secondary hover:text-primary transition-colors">Feedback</a>
+            <a href="#/history" class="nav-link text-xs font-semibold text-secondary hover:text-primary transition-colors">History</a>
+          </div>
+
+          <div class="hidden md:flex items-center gap-3">
+            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-surface-200 transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+
+            <button id="theme-toggle" class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-surface-200 transition-colors focus:outline-none">
+              <i data-lucide="sun" class="w-4 h-4" id="theme-icon"></i>
+            </button>
+
+            <a href="#/support">
+              <button class="inline-flex items-center justify-center font-medium rounded-xl text-xs px-3 py-2 gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/20 hover:border-amber-500/30">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i> Support
+              </button>
+            </a>
+          </div>
+
+          <!-- Mobile Toggle -->
+          <div class="flex items-center gap-2 md:hidden">
+            <button id="theme-toggle-mobile" class="p-2 rounded-xl text-secondary hover:text-primary focus:outline-none">
+              <i data-lucide="sun" class="w-4.5 h-4.5" id="theme-icon-mobile"></i>
+            </button>
+            
+            <button id="mobile-menu-btn" class="p-2 rounded-xl text-secondary hover:text-primary focus:outline-none">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-surface bg-surface-50">
+        <div class="space-y-1.5 px-4 pb-6 pt-4">
+          <a href="#/features" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary">Features</a>
+          <a href="#/security" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary">Security</a>
+          <a href="#/faq" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary">FAQ</a>
+          <a href="#/feedback" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary">Feedback</a>
+          <a href="#/history" class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary">History</a>
+          <div class="divider my-4"></div>
+          <div class="flex items-center justify-between gap-4">
+            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" class="flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary px-4 py-2">
+              <i data-lucide="github" class="w-4 h-4"></i> GitHub
+            </a>
+            <a href="#/support" class="w-full">
+              <button class="w-full inline-flex items-center justify-center font-medium rounded-xl text-xs px-3 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/20 hover:border-amber-500/30 gap-1.5">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i> Support Creator
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 md:pt-6 md:pb-16 flex-1 flex flex-col justify-center relative z-10">
+      <!-- Pages will be dynamically rendered here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-surface/40 bg-surface-50/50 transition-colors duration-200 mt-auto py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex flex-col items-center md:items-start gap-1">
+            <div class="flex items-center gap-2">
+              <div class="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-500 text-white shadow-glow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-3.5 h-3.5 fill-current">
+                  <rect x="9" y="7" width="14" height="2.5" rx="1.25" opacity="0.9"/>
+                  <rect x="9" y="12" width="10" height="2.5" rx="1.25" opacity="0.7"/>
+                  <rect x="9" y="17" width="12" height="2.5" rx="1.25" opacity="0.8"/>
+                  <rect x="9" y="22" width="8" height="2.5" rx="1.25" opacity="0.5"/>
+                </svg>
+              </div>
+              <span class="text-sm font-bold text-primary">Pastely</span>
+            </div>
+            <p class="text-xs text-muted mt-1">Paste once. Open anywhere.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-secondary">
+            <a href="#/features" class="hover:text-primary transition-colors">Features</a>
+            <a href="#/security" class="hover:text-primary transition-colors">Security</a>
+            <a href="#/faq" class="hover:text-primary transition-colors">FAQ</a>
+            <a href="#/feedback" class="hover:text-primary transition-colors">Feedback</a>
+            <a href="#/support" class="hover:text-primary transition-colors flex items-center gap-1 text-amber-500">
+              <i data-lucide="heart" class="w-3 h-3 fill-current"></i> Support
+            </a>
+          </div>
+
+          <div class="text-[11px] text-muted text-center md:text-right">
+            <p>&copy; <span id="footer-year">2026</span> Pastely. All rights reserved.</p>
+            <p class="mt-0.5">Privacy-first clipboard sharing.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Support Coffee Floating Popup -->
+    <div id="support-popup" class="hidden fixed bottom-6 right-6 z-30 max-w-sm w-full p-5 rounded-2xl border border-surface bg-surface-50 shadow-card-hover backdrop-blur-md flex flex-col gap-4">
+      <div class="flex justify-between items-start gap-4">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shadow-inner-glow flex-shrink-0">
+          <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+        </div>
+        <div class="flex-1 text-left">
+          <h4 class="text-xs font-semibold text-primary">Support Pastely</h4>
+          <p class="text-[11px] text-secondary leading-relaxed mt-1">
+            Pastely is completely free, secure, and private. Help keep the hosting, servers, and domain paid for!
+          </p>
+        </div>
+        <button id="close-support-popup-x" class="p-1 rounded-lg hover:bg-surface-200 text-muted hover:text-primary transition-colors focus:outline-none flex-shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5 w-full">
+        <a href="https://ko-fi.com/flashbutlegendary" target="_blank" class="flex-1">
+          <button class="w-full inline-flex items-center justify-center font-bold rounded-xl text-xs px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white shadow-none">
+            Support Pastely
+          </button>
+        </a>
+        <button id="close-support-popup-btn" class="flex-1 text-xs border border-surface-300 hover:border-surface-400 hover:bg-surface-200 font-semibold px-3 py-2 rounded-xl">
+          Maybe later
+        </button>
+      </div>
+    </div>
+
+    <!-- QR Code Scan Modal -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="qr-modal-backdrop"></div>
+      <div class="w-full max-w-sm bg-surface-50 border border-surface rounded-2xl shadow-card-hover z-10 overflow-hidden p-6 relative flex flex-col items-center text-center gap-6">
+        <div class="flex justify-between items-center w-full">
+          <h3 class="text-sm font-bold text-primary">Scan QR Code</h3>
+          <button id="close-qr-modal-x" class="p-1.5 rounded-lg hover:bg-surface-200 text-secondary hover:text-primary transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="qr-code-box" class="bg-white p-3 rounded-2xl border border-surface-200">
+          <!-- Canvas injected here -->
+        </div>
+
+        <div class="text-xs text-secondary leading-relaxed">
+          Scan this QR code with your mobile camera to retrieve the encrypted paste immediately.
+        </div>
+
+        <button id="close-qr-modal-btn" class="w-full inline-flex items-center justify-center font-medium rounded-xl text-sm px-5 py-3 bg-surface-200 hover:bg-surface-300 border border-surface-400 hover:border-surface-500">
+          Close QR Code
+        </button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
   </body>
 </html>
