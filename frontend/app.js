@@ -1710,6 +1710,8 @@ window.addEventListener('keydown', (e) => {
       supportPopover.classList.add('hidden');
       const supportFabIcon = document.getElementById('support-fab-icon');
       if (supportFabIcon) supportFabIcon.setAttribute('data-lucide', 'heart');
+      const supportFabText = document.getElementById('custom-support-fab')?.querySelector('span');
+      if (supportFabText) supportFabText.innerText = 'Support Us';
       lucide.createIcons();
       e.preventDefault();
     }
@@ -1759,6 +1761,7 @@ if (closeBookmarkBtn) {
 const supportFab = document.getElementById('custom-support-fab');
 const supportPopover = document.getElementById('custom-support-popover');
 const supportFabIcon = document.getElementById('support-fab-icon');
+const supportFabText = supportFab ? supportFab.querySelector('span') : null;
 
 if (supportFab && supportPopover && supportFabIcon) {
   supportFab.addEventListener('click', (e) => {
@@ -1767,9 +1770,11 @@ if (supportFab && supportPopover && supportFabIcon) {
     if (isOpen) {
       supportPopover.classList.add('hidden');
       supportFabIcon.setAttribute('data-lucide', 'heart');
+      if (supportFabText) supportFabText.innerText = 'Support Us';
     } else {
       supportPopover.classList.remove('hidden');
       supportFabIcon.setAttribute('data-lucide', 'x');
+      if (supportFabText) supportFabText.innerText = 'Close';
     }
     lucide.createIcons();
   });
@@ -1778,6 +1783,7 @@ if (supportFab && supportPopover && supportFabIcon) {
     if (!supportPopover.contains(e.target) && e.target !== supportFab) {
       supportPopover.classList.add('hidden');
       supportFabIcon.setAttribute('data-lucide', 'heart');
+      if (supportFabText) supportFabText.innerText = 'Support Us';
       lucide.createIcons();
     }
   });
