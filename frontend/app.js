@@ -1346,6 +1346,24 @@ function renderFeedbackPage() {
         <p class="text-sm text-secondary mt-1">Spotted a bug? Want a feature? Tell us about it.</p>
       </div>
 
+      <!-- Direct Contact Option -->
+      <div class="glass-card noise-overlay rounded-2xl p-5 border border-brand-500/15 bg-brand-500/5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 shadow-inner-glow flex-shrink-0">
+            <i data-lucide="send" class="w-5 h-5 animate-pulse"></i>
+          </div>
+          <div class="text-left">
+            <h4 class="text-xs font-bold text-primary">Direct Feedback</h4>
+            <p class="text-[10px] text-muted mt-0.5 leading-relaxed">Chat directly with the developer on Telegram.</p>
+          </div>
+        </div>
+        <a href="https://t.me/flashbutlegendary" target="_blank" class="flex-shrink-0">
+          <button class="inline-flex items-center justify-center font-bold rounded-xl text-xs px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white shadow-glow-sm transition-all hover:shadow-glow">
+            Open Chat
+          </button>
+        </a>
+      </div>
+
       <div id="feedback-success" class="hidden glass-card noise-overlay rounded-2xl flex flex-col items-center gap-6 p-8 border border-emerald-500/10 bg-emerald-500/5">
         <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
           <i data-lucide="check-circle" class="w-7 h-7"></i>
