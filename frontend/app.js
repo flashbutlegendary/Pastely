@@ -229,10 +229,18 @@ function parseRoute(hash) {
 async function renderApp() {
   const route = parseRoute(window.location.hash);
   updateActiveNavLinks(route.name);
-  appContainer.innerHTML = '';
   
   // Close modals on navigate
   document.getElementById('qr-modal').classList.add('hidden');
+
+  // Trigger page exit transition
+  appContainer.classList.remove('page-transition-enter');
+  appContainer.classList.add('page-transition-exit');
+
+  // Wait for exit animation to complete (150ms)
+  await new Promise(resolve => setTimeout(resolve, 150));
+
+  appContainer.innerHTML = '';
 
   switch (route.name) {
     case 'landing':
@@ -272,7 +280,13 @@ async function renderApp() {
       renderNotFoundPage();
       break;
   }
+
   lucide.createIcons();
+  initScrollReveals();
+
+  // Trigger page entry transition
+  appContainer.classList.remove('page-transition-exit');
+  appContainer.classList.add('page-transition-enter');
 }
 
 // 9. Navigation updates
@@ -298,10 +312,10 @@ async function renderLandingPage() {
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] hero-gradient-overlay pointer-events-none z-0"></div>
       
       <div class="relative z-10 flex flex-col items-center max-w-3xl mt-4 md:mt-12">
-        <div class="mb-6">
+        <div class="mb-6 animate-fade-in">
           <span class="badge py-1.5 px-3.5 uppercase bg-brand-500/10 text-brand-400 border border-brand-500/20 rounded-full flex items-center gap-1.5 shadow-inner-glow text-xs font-semibold">
             <i data-lucide="activity" class="w-3.5 h-3.5 animate-pulse text-brand-400"></i>
-            Zero-Knowledge Encryption Active
+            Zero-Knowledge Encryption Available
           </span>
         </div>
 
@@ -317,20 +331,66 @@ async function renderLandingPage() {
 
         <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-16">
           <a href="#/create" class="w-full sm:w-auto">
-            <button class="w-full sm:w-auto inline-flex items-center justify-center font-medium rounded-xl text-base px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white shadow-glow gap-2">
+            <button class="w-full sm:w-auto inline-flex items-center justify-center font-medium rounded-xl text-base px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white shadow-glow gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]">
               Create Code <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </a>
           <a href="#/join" class="w-full sm:w-auto">
-            <button class="w-full sm:w-auto inline-flex items-center justify-center font-medium rounded-xl text-base px-6 py-3.5 bg-surface-200/50 hover:bg-surface-200 text-[#f0f1f5] border border-surface/60">
+            <button class="w-full sm:w-auto inline-flex items-center justify-center font-medium rounded-xl text-base px-6 py-3.5 bg-surface-200/50 hover:bg-surface-200 text-[#f0f1f5] border border-surface/60 transition-transform hover:scale-[1.02] active:scale-[0.98]">
               Enter Code
             </button>
           </a>
         </div>
       </div>
 
+      <!-- How It Works Section -->
+      <div class="w-full max-w-5xl relative z-10 mb-16 reveal">
+        <div class="text-center mb-10">
+          <h2 class="text-xl md:text-2xl font-extrabold text-[#f0f1f5]">How It Works</h2>
+          <p class="text-xs text-[#9498b0] mt-1">Simple clipboard sharing in three easy steps.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <!-- Step 1 -->
+          <div class="glass-card noise-overlay rounded-2xl p-6 flex flex-col items-center text-center gap-4 border border-surface/30 relative hover-lift">
+            <div class="absolute -top-4 left-6 flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-white font-extrabold text-xs shadow-glow-sm">1</div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-inner-glow mt-2">
+              <i data-lucide="copy" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-primary">Paste content</h3>
+            <p class="text-xs text-secondary leading-relaxed">
+              Paste your text, code snippet, link, or document note in the creator field.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-card noise-overlay rounded-2xl p-6 flex flex-col items-center text-center gap-4 border border-surface/30 relative hover-lift">
+            <div class="absolute -top-4 left-6 flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-white font-extrabold text-xs shadow-glow-sm">2</div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-inner-glow mt-2">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-primary">Get short code</h3>
+            <p class="text-xs text-secondary leading-relaxed">
+              Click generate to instantly get a short, easy-to-type 6-character transfer code.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-card noise-overlay rounded-2xl p-6 flex flex-col items-center text-center gap-4 border border-surface/30 relative hover-lift">
+            <div class="absolute -top-4 left-6 flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-white font-extrabold text-xs shadow-glow-sm">3</div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-inner-glow mt-2">
+              <i data-lucide="monitor" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm font-bold text-primary">Open & retrieve</h3>
+            <p class="text-xs text-secondary leading-relaxed">
+              Go to Pastely on any device, enter the code, and instantly download or view your text.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <!-- Feature Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl relative z-10 mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl relative z-10 mb-12 reveal">
         <div class="glass-card noise-overlay rounded-2xl hover-lift p-6 md:p-8 flex flex-col items-center md:items-start text-center md:text-left gap-4">
           <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 shadow-inner-glow">
             <i data-lucide="zap" class="w-5 h-5"></i>
@@ -363,7 +423,7 @@ async function renderLandingPage() {
       </div>
 
       <!-- Support Section -->
-      <div class="w-full max-w-lg mx-auto relative z-10 mb-16 animate-fade-in">
+      <div class="w-full max-w-lg mx-auto relative z-10 mb-16 reveal">
         <div class="glass-card noise-overlay rounded-2xl p-6 border border-surface/50 flex flex-col items-center gap-4 text-center">
           <div class="flex items-center gap-2 text-xs font-bold text-amber-500 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full shadow-inner-glow uppercase tracking-wider">
             <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i> Support Pastely
@@ -718,27 +778,27 @@ function renderSuccessPage(code) {
   // Copy code handler
   document.getElementById('copy-code-btn').addEventListener('click', async () => {
     await copyToClipboard(code);
-    document.getElementById('copy-code-text').innerText = 'Copied!';
+    document.getElementById('copy-code-text').innerText = '✓ Copied to clipboard';
     document.getElementById('copy-code-icon').setAttribute('data-lucide', 'check');
     lucide.createIcons();
     setTimeout(() => {
       document.getElementById('copy-code-text').innerText = 'Copy Code';
       document.getElementById('copy-code-icon').setAttribute('data-lucide', 'copy');
       lucide.createIcons();
-    }, 2000);
+    }, 1000);
   });
 
   // Copy share URL handler
   document.getElementById('copy-link-btn').addEventListener('click', async () => {
     await copyToClipboard(shareUrl);
-    document.getElementById('copy-link-text').innerText = 'Copied!';
+    document.getElementById('copy-link-text').innerText = '✓ Copied to clipboard';
     document.getElementById('copy-link-icon').setAttribute('data-lucide', 'check');
     lucide.createIcons();
     setTimeout(() => {
       document.getElementById('copy-link-text').innerText = 'Copy Share Link';
       document.getElementById('copy-link-icon').setAttribute('data-lucide', 'link');
       lucide.createIcons();
-    }, 2000);
+    }, 1000);
   });
 
   // Open direct link
@@ -841,10 +901,24 @@ function renderJoinPage() {
 // 14. Decrypt / View Page
 async function renderViewPage(code) {
   appContainer.innerHTML = `
-    <div class="max-w-md w-full mx-auto animate-fade-in flex flex-col items-center justify-center min-h-[50vh]" id="view-loading">
-      <div class="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-      <h3 class="text-sm font-semibold text-secondary">Retrieving paste data...</h3>
-      <p class="text-xs text-muted mt-1">Decrypting locally inside browser</p>
+    <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-8" id="view-loading">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-2.5 w-1/3">
+          <div class="skeleton-line h-6 w-32"></div>
+          <div class="skeleton-line h-4 w-48"></div>
+        </div>
+        <div class="flex gap-2 w-1/4">
+          <div class="skeleton-line h-8 w-24"></div>
+          <div class="skeleton-line h-8 w-24"></div>
+        </div>
+      </div>
+      <div class="glass-card noise-overlay rounded-2xl border p-6 min-h-[300px] flex flex-col gap-4">
+        <div class="skeleton-line h-4 w-3/4"></div>
+        <div class="skeleton-line h-4 w-full"></div>
+        <div class="skeleton-line h-4 w-5/6"></div>
+        <div class="skeleton-line h-4 w-4/5"></div>
+        <div class="skeleton-line h-4 w-2/3"></div>
+      </div>
     </div>
     <div class="hidden max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-6" id="view-container"></div>
   `;
@@ -949,14 +1023,14 @@ function renderDecryptedPaste(paste, decryptedText, code) {
   // Copy paste handler
   document.getElementById('copy-paste-btn').addEventListener('click', async () => {
     await copyToClipboard(decryptedText);
-    document.getElementById('copy-paste-text').innerText = 'Copied!';
+    document.getElementById('copy-paste-text').innerText = '✓ Copied to clipboard';
     document.getElementById('copy-paste-icon').setAttribute('data-lucide', 'check');
     lucide.createIcons();
     setTimeout(() => {
       document.getElementById('copy-paste-text').innerText = 'Copy All';
       document.getElementById('copy-paste-icon').setAttribute('data-lucide', 'copy');
       lucide.createIcons();
-    }, 2000);
+    }, 1000);
   });
 
   // Download paste handler
@@ -1040,9 +1114,33 @@ function renderKeyPrompt(paste, code) {
 }
 
 function renderViewError(errCode) {
+  if (errCode === 'NOT_FOUND' || errCode === 'EXPIRED') {
+    appContainer.innerHTML = `
+      <div class="max-w-md w-full mx-auto text-center animate-fade-in">
+        <div class="glass-card noise-overlay rounded-2xl flex flex-col items-center gap-6 p-8 border border-surface/50">
+          <div class="text-4xl">🔍</div>
+          <div>
+            <h1 class="text-xl font-bold text-primary">We couldn't find that code.</h1>
+            <p class="text-xs text-secondary leading-relaxed mt-2">
+              It may have expired or never existed.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2 w-full">
+            <button onclick="window.location.hash = '#/join'" class="w-full inline-flex items-center justify-center font-bold rounded-xl text-xs py-3.5 bg-brand-500 hover:bg-brand-600 text-white shadow-glow">
+              Try Another Code
+            </button>
+            <button onclick="window.location.hash = '#/'" class="w-full inline-flex items-center justify-center font-semibold rounded-xl text-xs py-3 bg-surface-200/50 hover:bg-surface-200 text-[#f0f1f5] border border-surface/60">
+              Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    lucide.createIcons();
+    return;
+  }
+
   const configs = {
-    NOT_FOUND: { title: 'Wrong Code / Not Found', desc: 'The code you entered does not exist or may have been deleted by the creator.', badge: 'Not Found' },
-    EXPIRED: { title: 'Expired Code', desc: 'This paste has expired and is no longer available. All data was deleted.', badge: 'Expired' },
     BURNED: { title: 'Content Destroyed', desc: 'This was a burn-after-read secret and has reached its maximum view limit.', badge: 'Burned' },
     DECRYPT_FAIL: { title: 'Decryption Error', desc: 'Failed to decrypt content. The key in your link might be corrupted or incorrect.', badge: 'Decryption Failed' },
     NETWORK: { title: 'Connection Issue', desc: 'Could not connect to Pastely servers. Please check your network connection.', badge: 'Network Error' }
@@ -1558,6 +1656,59 @@ document.getElementById('qr-modal-backdrop').addEventListener('click', () => qrM
 // 21. App Bootstrapping
 document.getElementById('footer-year').innerText = new Date().getFullYear();
 window.addEventListener('hashchange', renderApp);
+
+function initScrollReveals() {
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  reveals.forEach(r => observer.observe(r));
+}
+
+// 22. Keyboard Shortcuts Listener
+window.addEventListener('keydown', (e) => {
+  // ESC to close modals/popups
+  if (e.key === 'Escape') {
+    const qrModal = document.getElementById('qr-modal');
+    if (qrModal && !qrModal.classList.contains('hidden')) {
+      qrModal.classList.add('hidden');
+      e.preventDefault();
+    }
+    const supportPopup = document.getElementById('support-popup');
+    if (supportPopup && !supportPopup.classList.contains('hidden')) {
+      supportPopup.classList.add('hidden');
+      e.preventDefault();
+    }
+  }
+
+  // Ctrl + Enter to submit active forms
+  if (e.ctrlKey && e.key === 'Enter') {
+    const activeForm = document.querySelector('form');
+    if (activeForm) {
+      activeForm.requestSubmit();
+      e.preventDefault();
+    }
+  }
+
+  // Slash key (/) to focus inputs/textareas
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    const textarea = document.getElementById('paste-content');
+    const joinInput = document.getElementById('join-input');
+    if (textarea) {
+      textarea.focus();
+      e.preventDefault();
+    } else if (joinInput) {
+      joinInput.focus();
+      e.preventDefault();
+    }
+  }
+});
+
 initTheme();
 renderApp();
 

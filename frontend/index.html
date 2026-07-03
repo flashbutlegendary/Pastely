@@ -4,16 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0b0f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pastely" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://pastely.pages.dev/" />
 
-    <!-- SEO -->
-    <title>Pastely</title>
-    <meta name="description" content="Paste once. Open anywhere. Transfer text, code, links and notes between devices instantly." />
+    <!-- SEO Meta Tags -->
+    <title>Pastely - Secure Clipboard & Instant Text Sharing Online</title>
+    <meta name="description" content="Move clipboard content, secure notes, and code snippets between devices instantly using short secure codes. Zero-Knowledge browser-level encryption. Easy clipboard sharing." />
+    <meta name="keywords" content="share text between devices, clipboard sharing, temporary text sharing, secure note sharing, share code online, move clipboard between devices, cross-device clipboard, online clipboard" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Pastely" />
-    <meta property="og:description" content="Transfer text, code, links and notes between devices instantly." />
+    <meta property="og:title" content="Pastely - Secure Clipboard & Instant Text Sharing Online" />
+    <meta property="og:description" content="Move clipboard content, secure notes, and code snippets between devices instantly using short secure codes. Zero-knowledge browser encryption." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pastely.pages.dev/" />
+    <meta property="og:image" content="https://pastely.pages.dev/favicon.svg" />
+    <meta property="og:site_name" content="Pastely" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Pastely - Secure Clipboard & Instant Text Sharing" />
+    <meta name="twitter:description" content="Move clipboard content, secure notes, and code snippets between devices instantly using short secure codes." />
+    <meta name="twitter:image" content="https://pastely.pages.dev/favicon.svg" />
+
+    <!-- Structured JSON-LD Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Pastely",
+      "url": "https://pastely.pages.dev/",
+      "description": "Move clipboard content, secure notes, and code snippets between devices instantly using short secure codes. Zero-Knowledge browser-level encryption. Easy clipboard sharing.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires Web Crypto API.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -160,8 +194,9 @@
     <!-- Footer -->
     <footer class="w-full bg-surface-50/50 transition-colors duration-200 mt-auto py-12">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex flex-col items-center md:items-start gap-1">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+          <!-- Left Credit -->
+          <div class="flex flex-col items-center md:items-start gap-2.5">
             <div class="flex items-center gap-2">
               <div class="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-500 text-white shadow-glow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-3.5 h-3.5 fill-current">
@@ -173,9 +208,13 @@
               </div>
               <span class="text-sm font-bold text-primary">Pastely</span>
             </div>
-            <p class="text-xs text-muted mt-1">Paste once. Open anywhere.</p>
+            <div class="text-[11px] text-muted leading-relaxed text-center md:text-left flex flex-col gap-0.5">
+              <p>Made with ❤️ by <a href="https://t.me/flashbutlegendary" target="_blank" class="text-brand-400 hover:text-brand-350 hover:underline font-bold transition-colors">Flash</a></p>
+              <p>Privacy First &bull; Zero-Knowledge Sharing</p>
+            </div>
           </div>
 
+          <!-- Navigation Links -->
           <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-secondary">
             <a href="#/features" class="hover:text-primary transition-colors">Features</a>
             <a href="#/security" class="hover:text-primary transition-colors">Security</a>
@@ -186,10 +225,19 @@
             </a>
           </div>
 
-          <div class="text-[11px] text-muted text-center md:text-right">
+          <!-- Right Status & Version -->
+          <div class="text-[11px] text-muted text-center md:text-right flex flex-col items-center md:items-end gap-1.5">
             <p>&copy; <span id="footer-year">2026</span> Pastely. All rights reserved.</p>
-            <p class="mt-0.5">Privacy-first clipboard sharing.</p>
-            <p class="mt-1.5 text-xs text-[#9498b0]">Made with ❤️ by <a href="https://t.me/flashbutlegendary" target="_blank" class="text-brand-400 hover:text-brand-350 hover:underline font-bold transition-colors">flashbutlegendary</a></p>
+            <div class="flex items-center justify-center md:justify-end gap-2 text-secondary">
+              <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" class="hover:text-primary transition-colors flex items-center gap-1 font-medium">
+                <i data-lucide="github" class="w-3 h-3"></i> Open Source
+              </a>
+              <span>&bull;</span>
+              <span class="font-mono">v1.2.0</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-medium text-[9px] uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Systems Operational
+            </div>
           </div>
         </div>
       </div>
