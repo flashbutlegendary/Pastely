@@ -10,8 +10,8 @@ MAX_PASTE_SIZE_BYTES = 102400 # 100 KB
 # Execute 'wrangler d1 create pastely-db' and replace database_id
 [[d1_databases]]
 binding = "DB"
-database_name = "pastely-db"
-database_id = "PASTELY_D1_DATABASE_ID_PLACEHOLDER"
+database_name = "pastely"
+database_id = "506c38c2-fa57-4266-9e43-7201ace44ffc"
 
 # Scheduled Cron Trigger
 # Executes every hour to purge expired pastes
