@@ -329,7 +329,7 @@ async function renderLandingPage() {
           No accounts. No setup. No friction. Encrypted client-side.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-16">
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-10">
           <a href="#/create" class="w-full sm:w-auto">
             <button class="w-full sm:w-auto inline-flex items-center justify-center font-medium rounded-xl text-base px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white shadow-glow gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]">
               Create Code <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -341,10 +341,14 @@ async function renderLandingPage() {
             </button>
           </a>
         </div>
+
+        <button id="toggle-how-it-works" class="text-xs font-semibold text-secondary hover:text-brand-400 flex items-center justify-center gap-1.5 mx-auto bg-surface-200/30 border border-surface/50 px-4 py-2 rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] focus:outline-none mb-6">
+          <i data-lucide="help-circle" class="w-4 h-4 text-brand-400"></i> How does it work? <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="how-chevron"></i>
+        </button>
       </div>
 
       <!-- How It Works Section -->
-      <div class="w-full max-w-5xl relative z-10 mb-16 reveal">
+      <div id="how-it-works-steps" class="hidden w-full max-w-5xl relative z-10 mb-16 reveal">
         <div class="text-center mb-10">
           <h2 class="text-xl md:text-2xl font-extrabold text-[#f0f1f5]">How It Works</h2>
           <p class="text-xs text-[#9498b0] mt-1">Simple clipboard sharing in three easy steps.</p>
@@ -440,6 +444,23 @@ async function renderLandingPage() {
       </div>
     </div>
   `;
+
+  // Attach toggle event listener for How It Works
+  const toggleBtn = document.getElementById('toggle-how-it-works');
+  const stepsSection = document.getElementById('how-it-works-steps');
+  const chevron = document.getElementById('how-chevron');
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = stepsSection.classList.contains('hidden');
+    if (isHidden) {
+      stepsSection.classList.remove('hidden');
+      chevron.classList.add('rotate-180');
+      initScrollReveals();
+    } else {
+      stepsSection.classList.add('hidden');
+      chevron.classList.remove('rotate-180');
+    }
+  });
 }
 
 // 11. Create Page
@@ -1684,6 +1705,14 @@ window.addEventListener('keydown', (e) => {
       supportPopup.classList.add('hidden');
       e.preventDefault();
     }
+    const supportPopover = document.getElementById('custom-support-popover');
+    if (supportPopover && !supportPopover.classList.contains('hidden')) {
+      supportPopover.classList.add('hidden');
+      const supportFabIcon = document.getElementById('support-fab-icon');
+      if (supportFabIcon) supportFabIcon.setAttribute('data-lucide', 'heart');
+      lucide.createIcons();
+      e.preventDefault();
+    }
   }
 
   // Ctrl + Enter to submit active forms
@@ -1708,6 +1737,51 @@ window.addEventListener('keydown', (e) => {
     }
   }
 });
+
+// 23. Bookmark Toast Logic
+const bookmarkToast = document.getElementById('bookmark-toast');
+const closeBookmarkBtn = document.getElementById('close-bookmark-toast');
+
+if (bookmarkToast && closeBookmarkBtn && !localStorage.getItem('pastely-bookmark-dismissed')) {
+  setTimeout(() => {
+    bookmarkToast.classList.remove('hidden');
+  }, 1500);
+}
+
+if (closeBookmarkBtn) {
+  closeBookmarkBtn.addEventListener('click', () => {
+    bookmarkToast.classList.add('hidden');
+    localStorage.setItem('pastely-bookmark-dismissed', 'true');
+  });
+}
+
+// 24. Custom Support FAB Logic
+const supportFab = document.getElementById('custom-support-fab');
+const supportPopover = document.getElementById('custom-support-popover');
+const supportFabIcon = document.getElementById('support-fab-icon');
+
+if (supportFab && supportPopover && supportFabIcon) {
+  supportFab.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = !supportPopover.classList.contains('hidden');
+    if (isOpen) {
+      supportPopover.classList.add('hidden');
+      supportFabIcon.setAttribute('data-lucide', 'heart');
+    } else {
+      supportPopover.classList.remove('hidden');
+      supportFabIcon.setAttribute('data-lucide', 'x');
+    }
+    lucide.createIcons();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!supportPopover.contains(e.target) && e.target !== supportFab) {
+      supportPopover.classList.add('hidden');
+      supportFabIcon.setAttribute('data-lucide', 'heart');
+      lucide.createIcons();
+    }
+  });
+}
 
 initTheme();
 renderApp();
