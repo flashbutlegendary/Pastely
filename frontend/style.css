@@ -1,39 +1,41 @@
-/* Custom Design Variables - Pastely v1.2.0 (Blue Visual Identity) */
+/* Custom Design Variables - Pastely Design System */
 :root {
-  --bg: #07090e;
-  --bg-secondary: #0c101a;
-  --bg-elevated: #111726;
+  --bg: #0B0D12;
+  --bg-secondary: #12151E;
+  --bg-elevated: #181C28;
+  --bg-glass: rgba(18, 21, 30, 0.78);
   --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --border-specular: rgba(255, 255, 255, 0.12);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --brand: #2563eb;
-  --brand-light: #3b82f6;
-  --brand-glow: rgba(37, 99, 235, 0.25);
-  --accent: #10b981;
-  --accent-cyan: #06b6d4;
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-specular: rgba(255, 255, 255, 0.06);
+  --text-primary: #F4F6FB;
+  --text-secondary: #9CA3B8;
+  --text-muted: #6B7280;
+  --brand: #2563EB;
+  --brand-light: #3B82F6;
+  --brand-glow: rgba(37, 99, 235, 0.22);
+  --accent: #10B981;
+  --accent-cyan: #3B82F6;
   --scrollbar-width: 6px;
-  --focus-ring: 0 0 0 2px rgba(37, 99, 235, 0.4);
+  --focus-ring: 0 0 0 2px rgba(37, 99, 235, 0.45);
 }
 
 .light {
-  --bg: #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --bg-elevated: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.16);
-  --border-specular: rgba(255, 255, 255, 0.8);
-  --text-primary: #0f172a;
+  --bg: #F7F8FA;
+  --bg-secondary: #EEF1F6;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(247, 248, 250, 0.82);
+  --border: rgba(15, 23, 42, 0.10);
+  --border-hover: rgba(15, 23, 42, 0.22);
+  --border-specular: rgba(255, 255, 255, 0.9);
+  --text-primary: #0F172A;
   --text-secondary: #475569;
-  --text-muted: #64748b;
-  --brand: #2563eb;
-  --brand-light: #3b82f6;
-  --brand-glow: rgba(37, 99, 235, 0.15);
-  --accent: #10b981;
-  --accent-cyan: #0891b2;
-  --focus-ring: 0 0 0 2px rgba(37, 99, 235, 0.3);
+  --text-muted: #64748B;
+  --brand: #2563EB;
+  --brand-light: #1D4ED8;
+  --brand-glow: rgba(37, 99, 235, 0.14);
+  --accent: #059669;
+  --accent-cyan: #2563EB;
+  --focus-ring: 0 0 0 2px rgba(37, 99, 235, 0.35);
 }
 
 /* Custom backgrounds and grids */
@@ -107,16 +109,14 @@ body {
   100% { transform: translate(30px, -40px) scale(0.92); }
 }
 
-/* Glass Panels with Specular Chamfer Highlight */
+/* Elevated Surface Cards */
 .glass-panel {
-  background: rgba(12, 16, 26, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--border-specular);
-  border-radius: 1.5rem;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35);
+  border-radius: 1rem;
   position: relative;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .glass-panel:hover {
