@@ -1,0 +1,16 @@
+{
+  "name": "Pastely — Encrypted Pastebin, OCR & Voice Notes",
+  "short_name": "Pastely",
+  "description": "Secure, fast, zero-knowledge encrypted paste sharing with AI OCR and voice dictation.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b11",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

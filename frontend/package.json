@@ -1,0 +1,8 @@
+{
+  "name": "pastely-frontend",
+  "version": "1.0.0",
+  "description": "Zero-build Vanilla Pastely Frontend wrapper for Cloudflare Pages compatibility",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html app.js style.css favicon.svg robots.txt sitemap.xml manifest.json dist/"
+  }
+}

@@ -1,0 +1,23 @@
+name = "pastely"
+main = "src/index.ts"
+compatibility_date = "2024-12-05"
+
+[vars]
+# Custom environment variables (e.g. rate limit configs)
+MAX_PASTE_SIZE_BYTES = 102400 # 100 KB
+
+# D1 Database Binding
+# Execute 'wrangler d1 create pastely-db' and replace database_id
+[[d1_databases]]
+binding = "DB"
+database_name = "pastely"
+database_id = "506c38c2-fa57-4266-9e43-7201ace44ffc"
+
+# Cloudflare Workers AI Binding (10,000 Free Neurons/Day)
+[ai]
+binding = "AI"
+
+# Scheduled Cron Trigger
+# Executes every hour to purge expired pastes
+[triggers]
+crons = ["0 * * * *"]
