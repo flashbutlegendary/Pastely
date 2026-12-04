@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0b0f" />
+    <meta name="theme-color" content="#101316" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Flash" />
     <meta name="application-name" content="Pastely" />
@@ -85,17 +85,17 @@
             },
             colors: {
               brand: {
-                50:  '#eff6ff',
-                100: '#dbeafe',
-                200: '#bfdbfe',
-                300: '#93c5fd',
-                400: '#60a5fa',
-                500: '#3b82f6',
-                600: '#2563eb',
-                700: '#1d4ed8',
-                800: '#1e40af',
-                900: '#1e3a8a',
-                950: '#172554',
+                50:  '#f7fde8',
+                100: '#ecfacb',
+                200: '#daf59d',
+                300: '#d4f78b',
+                400: '#ccf578',
+                500: '#c6f36a',
+                600: '#b4e652',
+                700: '#93c438',
+                800: '#6f9628',
+                900: '#4c681c',
+                950: '#303a35',
               },
               accent: {
                 50:  '#f0fdf4',
@@ -111,18 +111,18 @@
                 950: '#052e16',
               },
               surface: {
-                0:   '#080b11',
-                50:  '#0d111b',
-                100: '#121724',
-                200: '#181f30',
-                300: '#222b42',
-                400: '#2e3a58',
-                500: '#3e4e73',
-                600: '#536694',
-                700: '#7184b5',
-                800: '#99a8d2',
-                900: '#c5d0ed',
-                950: '#eef2fb',
+                0:   '#101316',
+                50:  '#15191c',
+                100: '#1b2022',
+                200: '#23292b',
+                300: '#303a35',
+                400: '#45504a',
+                500: '#5e6963',
+                600: '#76807b',
+                700: '#8d9691',
+                800: '#a2aaa5',
+                900: '#c8cdc7',
+                950: '#eae9df',
               },
             }
           }
@@ -139,59 +139,57 @@
         })(window, document, "clarity", "script", "xgjkc9v302");
     </script>
   </head>
-  <body class="bg-[#0B0D12] text-[#F4F6FB] font-sans min-h-screen flex flex-col relative transition-colors duration-200">
+  <body class="bg-canvas text-primary font-sans min-h-screen flex flex-col relative">
     
     <!-- Navbar -->
-    <nav id="main-nav" class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0B0D12]/80 border-b border-white/[0.08] transition-all duration-200">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
+    <nav id="main-nav" class="sticky top-0 z-40 w-full backdrop-blur-md border-b border-default" style="background-color: var(--bg-glass);">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex h-14 items-center justify-between">
           <div class="flex items-center">
-            <a href="#/" class="flex items-center gap-2.5 group">
-              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 text-white shadow-glow-sm transition-transform duration-200 group-hover:scale-105 border border-white/20">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-5 h-5 fill-current">
+            <a href="#/" class="flex items-center gap-2.5 group focus-ring rounded-lg">
+              <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--brand-primary)] text-white transition-transform duration-150 group-hover:scale-105">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-4 h-4 fill-current">
                   <rect x="8" y="7" width="16" height="2.5" rx="1.25" opacity="0.95"/>
                   <rect x="8" y="12" width="11" height="2.5" rx="1.25" opacity="0.75"/>
                   <rect x="8" y="17" width="14" height="2.5" rx="1.25" opacity="0.85"/>
                   <rect x="8" y="22" width="9" height="2.5" rx="1.25" opacity="0.6"/>
                 </svg>
               </div>
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-lg font-extrabold tracking-tight text-primary">Pastely</span>
-                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-400 border border-brand-500/20">v1.2.0</span>
+              <div class="flex items-baseline gap-2">
+                <span class="text-base font-bold tracking-tight text-primary">Pastely</span>
+                <span class="text-[11px] font-mono font-medium text-muted">v1.2.0</span>
               </div>
             </a>
           </div>
 
-          <div class="hidden md:flex items-center gap-1 p-1 bg-surface-50/70 border border-white/[0.06] rounded-xl" id="nav-links-desktop">
-            <a href="#/create" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors">Create</a>
-            <a href="#/join" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors">Receive</a>
-            <a href="#/history" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors">History</a>
-            <a href="#/security" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors">Security</a>
+          <div class="hidden md:flex items-center gap-1" id="nav-links-desktop">
+            <a href="#/create" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors focus-ring">Create</a>
+            <a href="#/join" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors focus-ring">Receive</a>
+            <a href="#/history" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors focus-ring">History</a>
+            <a href="#/security" class="nav-link text-[13px] font-medium px-3 py-1.5 rounded-lg text-secondary hover:text-primary transition-colors focus-ring">Security</a>
           </div>
 
-          <div class="hidden md:flex items-center gap-2">
-            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" rel="noopener noreferrer" aria-label="View Pastely on GitHub" class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-surface-100 transition-colors focus-ring">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <div class="hidden md:flex items-center gap-1.5">
+            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" rel="noopener noreferrer" aria-label="View Pastely on GitHub" class="p-2 rounded-lg text-secondary hover:text-primary hover:bg-subtle transition-colors focus-ring">
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
             </a>
 
-            <button id="theme-toggle" aria-label="Toggle light/dark theme" class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-surface-100 transition-colors focus-ring">
+            <button id="theme-toggle" aria-label="Toggle light/dark theme" class="p-2 rounded-lg text-secondary hover:text-primary hover:bg-subtle transition-colors focus-ring">
               <i data-lucide="sun" class="w-4 h-4" id="theme-icon" aria-hidden="true"></i>
             </button>
 
-            <a href="#/support">
-              <button class="inline-flex items-center justify-center font-bold rounded-xl text-xs px-3.5 py-2 gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/20 hover:border-amber-500/30 transition-all focus-ring">
-                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current" aria-hidden="true"></i> Support
-              </button>
+            <a href="#/support" class="ml-1 inline-flex items-center justify-center font-semibold rounded-lg text-xs px-3 py-1.5 gap-1.5 border transition-colors focus-ring support-btn-shimmer">
+              <i data-lucide="heart" class="w-3.5 h-3.5" aria-hidden="true"></i> Support
             </a>
           </div>
 
           <!-- Mobile Toggle -->
-          <div class="flex items-center gap-2 md:hidden">
-            <button id="theme-toggle-mobile" aria-label="Toggle light/dark theme" class="p-2 rounded-xl text-secondary hover:text-primary focus-ring">
+          <div class="flex items-center gap-1 md:hidden">
+            <button id="theme-toggle-mobile" aria-label="Toggle light/dark theme" class="p-2 rounded-lg text-secondary hover:text-primary focus-ring min-h-[44px] min-w-[44px] flex items-center justify-center">
               <i data-lucide="sun" class="w-4 h-4" id="theme-icon-mobile" aria-hidden="true"></i>
             </button>
             
-            <button id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-xl text-secondary hover:text-primary focus-ring">
+            <button id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-lg text-secondary hover:text-primary focus-ring min-h-[44px] min-w-[44px] flex items-center justify-center">
               <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
             </button>
           </div>
@@ -199,27 +197,22 @@
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden border-t border-surface bg-surface-50" role="navigation" aria-label="Mobile navigation">
-        <div class="space-y-1 px-4 pb-6 pt-4">
-          <a href="#/create" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i>Create Paste</a>
-          <a href="#/join" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>Receive Paste</a>
-          <a href="#/ocr" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-brand-400 bg-brand-500/10 border border-brand-500/20 hover:bg-brand-500/20 min-h-[44px]"><i data-lucide="scan-text" class="w-4 h-4" aria-hidden="true"></i>OCR / Image to Text</a>
-          <a href="#/voice" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-brand-400 bg-brand-500/10 border border-brand-500/20 hover:bg-brand-500/20 min-h-[44px]"><i data-lucide="mic" class="w-4 h-4" aria-hidden="true"></i>Voice Dictation & AI Summary</a>
-          <a href="#/features" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>Features</a>
-          <a href="#/security" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="shield" class="w-4 h-4" aria-hidden="true"></i>Security</a>
-          <a href="#/faq" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>FAQ</a>
-          <a href="#/history" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>History</a>
-          <a href="#/about" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>About</a>
-          <a href="#/feedback" class="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-secondary hover:bg-surface-200 hover:text-primary min-h-[44px]"><i data-lucide="message-square" class="w-4 h-4" aria-hidden="true"></i>Feedback</a>
-          <div class="divider my-3"></div>
-          <div class="flex items-center gap-3">
-            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary px-4 py-2 min-h-[44px]">
+      <div id="mobile-menu" class="hidden md:hidden border-t border-default bg-surface menu-slide-down" role="navigation" aria-label="Mobile navigation">
+        <div class="space-y-1 px-4 pb-5 pt-3">
+          <a href="#/create" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="plus-circle" class="w-4 h-4" aria-hidden="true"></i>Create Paste</a>
+          <a href="#/join" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>Receive Paste</a>
+          <a href="#/history" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>History</a>
+          <a href="#/security" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="shield" class="w-4 h-4" aria-hidden="true"></i>Security</a>
+          <a href="#/faq" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>FAQ</a>
+          <a href="#/about" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>About</a>
+          <a href="#/feedback" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-secondary hover:bg-subtle hover:text-primary min-h-[44px]"><i data-lucide="message-square" class="w-4 h-4" aria-hidden="true"></i>Feedback</a>
+          <div class="divider my-2"></div>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-medium text-secondary hover:text-primary px-3 py-2 min-h-[44px]">
               <i data-lucide="github" class="w-4 h-4" aria-hidden="true"></i> GitHub
             </a>
-            <a href="#/support" class="flex-1">
-              <button class="w-full inline-flex items-center justify-center font-medium rounded-xl text-xs px-3 py-2.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/20 hover:border-amber-500/30 gap-1.5 min-h-[44px]">
-                <i data-lucide="heart" class="w-3.5 h-3.5 fill-current" aria-hidden="true"></i> Support
-              </button>
+            <a href="#/support" class="flex-1 btn-secondary text-xs support-btn-shimmer">
+              <i data-lucide="heart" class="w-3.5 h-3.5" aria-hidden="true"></i> Support
             </a>
           </div>
         </div>
@@ -227,130 +220,87 @@
     </nav>
 
     <!-- Main Content Container -->
-    <main id="app-container" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12 md:pt-6 md:pb-16 flex-1 flex flex-col justify-center relative z-10">
+    <main id="app-container" class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-12 md:pt-10 md:pb-16 flex-1 flex flex-col relative z-10">
       <!-- Pages will be dynamically rendered here -->
     </main>
 
     <!-- Footer -->
-    <footer class="w-full bg-surface-50/50 transition-colors duration-200 mt-auto py-10 md:py-12" role="contentinfo">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-8">
-          <!-- Top row -->
-          <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
-            <!-- Left Brand -->
-            <div class="flex flex-col items-center md:items-start gap-2.5">
-              <div class="flex items-center gap-2">
-                <div class="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-500 text-white shadow-glow-sm" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-3.5 h-3.5 fill-current">
-                    <rect x="9" y="7" width="14" height="2.5" rx="1.25" opacity="0.9"/>
-                    <rect x="9" y="12" width="10" height="2.5" rx="1.25" opacity="0.7"/>
-                    <rect x="9" y="17" width="12" height="2.5" rx="1.25" opacity="0.8"/>
-                    <rect x="9" y="22" width="8" height="2.5" rx="1.25" opacity="0.5"/>
-                  </svg>
-                </div>
-                <span class="text-sm font-bold text-primary">Pastely</span>
-              </div>
-              <div class="text-[11px] text-muted leading-relaxed text-center md:text-left flex flex-col gap-0.5">
-                <p>An independent project by <a href="https://t.me/flashbutlegendary" target="_blank" rel="noopener noreferrer" class="text-brand-400 hover:underline font-bold transition-colors">Flash</a></p>
-                <p>Privacy first &bull; No accounts &bull; No tracking</p>
-              </div>
-            </div>
-
-            <!-- Navigation Columns -->
-            <nav aria-label="Footer navigation" class="flex flex-wrap items-start justify-center gap-x-10 gap-y-4 text-xs font-semibold">
-              <div class="flex flex-col gap-2">
-                <span class="text-[10px] uppercase tracking-widest text-muted font-bold">Product</span>
-                <a href="#/create" class="text-secondary hover:text-primary transition-colors">Create Paste</a>
-                <a href="#/join" class="text-secondary hover:text-primary transition-colors">Receive Paste</a>
-                <a href="#/ocr" class="text-brand-400 hover:text-brand-300 font-semibold transition-colors flex items-center gap-1.5"><i data-lucide="scan-text" class="w-3.5 h-3.5"></i> OCR Tool</a>
-                <a href="#/features" class="text-secondary hover:text-primary transition-colors">Features</a>
-                <a href="#/security" class="text-secondary hover:text-primary transition-colors">Security</a>
-                <a href="#/faq" class="text-secondary hover:text-primary transition-colors">FAQ</a>
-              </div>
-              <div class="flex flex-col gap-2">
-                <span class="text-[10px] uppercase tracking-widest text-muted font-bold">Company</span>
-                <a href="#/about" class="text-secondary hover:text-primary transition-colors">About</a>
-                <a href="#/privacy" class="text-secondary hover:text-primary transition-colors">Privacy</a>
-                <a href="#/terms" class="text-secondary hover:text-primary transition-colors">Terms</a>
-              </div>
-              <div class="flex flex-col gap-2">
-                <span class="text-[10px] uppercase tracking-widest text-muted font-bold">Connect</span>
-                <a href="#/feedback" class="text-secondary hover:text-primary transition-colors">Feedback</a>
-                <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary transition-colors flex items-center gap-1"><i data-lucide="github" class="w-3 h-3" aria-hidden="true"></i>GitHub</a>
-                <a href="#/support" class="text-amber-500 hover:text-amber-400 transition-colors flex items-center gap-1"><i data-lucide="heart" class="w-3 h-3 fill-current" aria-hidden="true"></i>Support</a>
-              </div>
-            </nav>
+    <footer class="w-full border-t border-default bg-canvas mt-auto py-8" role="contentinfo">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted">
+          <div class="flex items-center gap-2.5">
+            <span class="font-bold text-primary">Pastely</span>
+            <span>&bull;</span>
+            <span>Client-side AES-256 &bull; No accounts</span>
           </div>
 
-          <!-- Bottom row -->
-          <div class="divider"></div>
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-muted">
-            <p>&copy; <span id="footer-year">2026</span> Pastely. All rights reserved. Open source.</p>
-            <div class="flex items-center gap-3">
-              <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-medium text-[9px] uppercase tracking-wider">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Systems Operational
-              </div>
-              <span class="font-mono text-muted">v1.2.0</span>
-            </div>
-          </div>
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium">
+            <a href="#/security" class="text-secondary hover:text-primary transition-colors">Security</a>
+            <a href="#/faq" class="text-secondary hover:text-primary transition-colors">FAQ</a>
+            <a href="#/privacy" class="text-secondary hover:text-primary transition-colors">Privacy</a>
+            <a href="#/terms" class="text-secondary hover:text-primary transition-colors">Terms</a>
+            <a href="#/feedback" class="text-secondary hover:text-primary transition-colors">Feedback</a>
+            <a href="https://github.com/flashbutlegendary/Pastely" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-primary transition-colors">GitHub</a>
+          </nav>
+
+          <p class="tabular-nums">&copy; <span id="footer-year">2026</span> Pastely</p>
         </div>
       </div>
     </footer>
 
     <!-- Support Coffee Floating Popup -->
-    <div id="support-popup" class="hidden fixed bottom-6 right-6 z-30 max-w-sm w-full p-5 rounded-2xl border border-surface bg-surface-50 shadow-card-hover backdrop-blur-md flex flex-col gap-4">
-      <div class="flex justify-between items-start gap-4">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20 shadow-inner-glow flex-shrink-0">
-          <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+    <div id="support-popup" class="hidden fixed bottom-6 right-6 z-30 max-w-sm w-[calc(100%-3rem)] p-5 rounded-2xl border border-default bg-surface shadow-2xl flex flex-col gap-4 animate-modal-in">
+      <div class="flex justify-between items-start gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-tint)] text-brand flex-shrink-0">
+          <i data-lucide="heart" class="w-4 h-4"></i>
         </div>
         <div class="flex-1 text-left">
-          <h4 class="text-xs font-semibold text-primary">Support Pastely</h4>
-          <p class="text-[11px] text-secondary leading-relaxed mt-1">
-            Pastely is completely free, secure, and private. Help keep the hosting, servers, and domain paid for!
+          <h4 class="text-sm font-semibold text-primary">Support Pastely</h4>
+          <p class="text-xs text-secondary leading-relaxed mt-1">
+            If you really wanna support, please DM me on Telegram.
           </p>
         </div>
-        <button id="close-support-popup-x" class="p-1 rounded-lg hover:bg-surface-200 text-muted hover:text-primary transition-colors focus:outline-none flex-shrink-0">
+        <button id="close-support-popup-x" aria-label="Close support popup" class="p-1.5 rounded-lg hover:bg-subtle text-muted hover:text-primary transition-colors focus-ring flex-shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="flex items-center gap-2.5 w-full">
-        <a href="https://ko-fi.com/flashbutlegendary" target="_blank" class="flex-1">
-          <button class="w-full inline-flex items-center justify-center font-bold rounded-xl text-xs px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white shadow-none">
-            Support Pastely
-          </button>
+        <a href="https://t.me/flashbutlegendary" target="_blank" rel="noopener noreferrer" class="flex-1 btn-primary text-xs">
+          DM on Telegram
         </a>
-        <button id="close-support-popup-btn" class="flex-1 text-xs border border-surface-300 hover:border-surface-400 hover:bg-surface-200 font-semibold px-3 py-2 rounded-xl">
+        <button id="close-support-popup-btn" class="flex-1 btn-secondary text-xs">
           Maybe later
         </button>
       </div>
     </div>
 
     <!-- QR Code Scan Modal -->
-    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
       <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" id="qr-modal-backdrop"></div>
-      <div class="w-full max-w-sm bg-surface-50 border border-surface rounded-2xl shadow-card-hover z-10 overflow-hidden p-6 relative flex flex-col items-center text-center gap-6">
+      <div class="w-full max-w-sm bg-surface border border-default rounded-2xl z-10 overflow-hidden p-6 relative flex flex-col items-center text-center gap-5 animate-modal-in">
         <div class="flex justify-between items-center w-full">
-          <h3 class="text-sm font-bold text-primary">Scan QR Code</h3>
-          <button id="close-qr-modal-x" class="p-1.5 rounded-lg hover:bg-surface-200 text-secondary hover:text-primary transition-colors">
+          <h3 id="qr-modal-title" class="text-sm font-bold text-primary">Scan QR Code</h3>
+          <button id="close-qr-modal-x" aria-label="Close QR modal" class="p-1.5 rounded-lg hover:bg-subtle text-secondary hover:text-primary transition-colors focus-ring">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <div id="qr-code-box" class="bg-white p-3 rounded-2xl border border-surface-200">
+        <div id="qr-code-box" class="bg-white p-3 rounded-xl border border-default">
           <!-- Canvas injected here -->
         </div>
 
-        <div class="text-xs text-secondary leading-relaxed">
-          Scan this QR code with your mobile camera to retrieve the encrypted paste immediately.
-        </div>
+        <p class="text-xs text-secondary leading-relaxed">
+          Scan with your mobile camera to open the encrypted paste immediately.
+        </p>
 
-        <button id="close-qr-modal-btn" class="w-full inline-flex items-center justify-center font-medium rounded-xl text-sm px-5 py-3 bg-surface-200 hover:bg-surface-300 border border-surface-400 hover:border-surface-500">
-          Close QR Code
+        <button id="close-qr-modal-btn" class="w-full btn-secondary">
+          Close
         </button>
       </div>
     </div>
 
+    <script src="./midnight-network.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

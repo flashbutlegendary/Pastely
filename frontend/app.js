@@ -635,900 +635,332 @@ function createSampleOcrDataUrl() {
 // 10. Landing Page (Unified Creation Studio)
 async function renderLandingPage() {
   appContainer.innerHTML = `
-    <div class="flex flex-col items-center text-center justify-start min-h-[85vh] relative px-3 sm:px-4 w-full">
-      
-      <!-- Hero Header -->
-      <div class="relative z-10 flex flex-col items-center max-w-2xl mt-4 md:mt-10 px-2 hero-entrance">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold mb-4 shadow-sm">
-          <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Cross-Device Clipboard &bull; AI Vision OCR &bull; Voice Notes
+    <div class="flex flex-col items-center justify-center min-h-[82vh] relative px-4 w-full">
+      <div class="pastely-hero-stage" aria-hidden="true">
+        <div class="pastely-stage-glow"></div>
+        <div class="pastely-stage-canvas">
+          <div class="pastely-stage-laptop">
+            <div class="pastely-stage-bar"><i></i><i></i><i></i></div>
+            <div class="pastely-stage-paper"><span id="pastely-stage-typed"></span><span class="pastely-stage-caret"></span></div>
+            <div class="pastely-stage-row">
+              <span class="pastely-stage-mini" id="pastely-stage-send">Get code</span>
+              <div class="pastely-stage-digits" id="pastely-stage-code"></div>
+            </div>
+          </div>
+          <div class="pastely-stage-beam" id="pastely-stage-beam"></div>
+          <div class="pastely-stage-phone">
+            <div class="pastely-stage-notch"></div>
+            <small>Enter code</small>
+            <div class="pastely-stage-pin" id="pastely-stage-pin"></div>
+            <div class="pastely-stage-got" id="pastely-stage-got"><p>ssh deploy@10.0.4.12 -p 2222</p></div>
+            <div class="pastely-stage-ok">&#10003; Received and decrypted</div>
+          </div>
         </div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-primary leading-[1.08] mb-3">
-          Move text, images &amp; voice<br />
-          <span class="text-brand-gradient">between your devices.</span>
+      </div>
+
+      <div class="relative z-10 max-w-4xl w-full p-8 sm:p-14 md:p-16 flex flex-col items-center text-center gap-7 hero-reveal">
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-primary leading-[1.04] hero-stagger-2">
+          Move <span class="hero-text-shimmer">text</span> between <span class="text-brand hero-text-loop" id="hero-device-loop"><span class="hero-loop-item is-active">devices.</span></span>
         </h1>
-        <p class="text-xs sm:text-sm md:text-base text-secondary max-w-lg leading-relaxed">
-          Drop text, scan textbook photos or record voice notes. Retrieve with an instant 6-character code anywhere. 100% private, zero accounts needed.
+
+        <p class="text-base sm:text-lg text-secondary max-w-xl leading-relaxed hero-stagger-3">
+          Paste text, code, or notes on one device and retrieve it anywhere with a 6-character code.
         </p>
-      </div>
 
-      <!-- UNIFIED STUDIO CONSOLE -->
-      <div class="glass-panel w-full max-w-3xl mt-6 md:mt-8 mb-12 p-4 sm:p-7 flex flex-col gap-5 text-left relative z-10 shadow-2xl">
-        
-        <!-- Studio Tabs Bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/[0.06] pb-4">
-          <div class="studio-tabs-bar" role="tablist">
-            <button type="button" class="studio-tab active" id="tab-btn-paste" role="tab" aria-selected="true">
-              <i data-lucide="edit-3" class="w-4 h-4"></i> Text Paste
-            </button>
-            <button type="button" class="studio-tab" id="tab-btn-ocr" role="tab" aria-selected="false">
-              <i data-lucide="scan-text" class="w-4 h-4"></i> AI OCR Scan
-            </button>
-            <button type="button" class="studio-tab" id="tab-btn-voice" role="tab" aria-selected="false">
-              <i data-lucide="mic" class="w-4 h-4"></i> Voice Notes
-            </button>
-            <button type="button" class="studio-tab" id="tab-btn-receive" role="tab" aria-selected="false">
-              <i data-lucide="download" class="w-4 h-4"></i> Quick Receive
-            </button>
-          </div>
-
-          <div class="flex items-center gap-2 text-[11px] text-muted self-end sm:self-auto font-mono">
-            <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i> Client-Side AES-256
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2 w-full sm:w-auto hero-stagger-4">
+          <a href="#/create" class="btn-primary px-7 w-full sm:w-auto">
+            <i data-lucide="send" class="w-4 h-4"></i> Share Text
+          </a>
+          <a href="#/join" class="btn-secondary px-7 w-full sm:w-auto">
+            <i data-lucide="download" class="w-4 h-4"></i> Receive Text
+          </a>
         </div>
 
-        <!-- 1. TEXT PASTE STUDIO PANE -->
-        <div id="studio-pane-paste" class="flex flex-col gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-secondary uppercase tracking-wider">Paste or Type Content</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="studio-quick-paste-btn" class="action-pill">
-                <i data-lucide="clipboard" class="w-3 h-3"></i> Paste Clipboard
-              </button>
-              <button type="button" id="studio-quick-clear-btn" class="action-pill text-muted hover:text-red-400">
-                <i data-lucide="trash-2" class="w-3 h-3"></i> Clear
-              </button>
-            </div>
-          </div>
-
-          <div class="relative">
-            <textarea id="studio-paste-content" placeholder="Paste links, commands, code, or secret notes here... (Drop file or press Ctrl+V)" class="input-base min-h-[160px] sm:min-h-[190px] font-mono leading-relaxed text-sm" required></textarea>
-            <div class="flex justify-between items-center mt-1.5 px-1 text-[11px] text-muted font-mono">
-              <span id="studio-content-info">Ready to transfer</span>
-              <span id="studio-char-counter">0 / 100,000</span>
-            </div>
-          </div>
-
-          <!-- Quick Expiry & View Settings -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div class="flex flex-col gap-1">
-              <label class="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1">
-                <i data-lucide="clock" class="w-3 h-3"></i> Auto-Expire
-              </label>
-              <select id="studio-paste-expiry" class="input-base text-xs py-2 cursor-pointer">
-                <option value="10m">10 Minutes</option>
-                <option value="1h">1 Hour</option>
-                <option value="24h" selected>24 Hours</option>
-                <option value="7d">7 Days</option>
-                <option value="never">Never (Keep Forever)</option>
-              </select>
-            </div>
-
-            <div class="flex flex-col gap-1">
-              <label class="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1">
-                <i data-lucide="eye" class="w-3 h-3"></i> View Limit
-              </label>
-              <select id="studio-paste-views" class="input-base text-xs py-2 cursor-pointer">
-                <option value="null" selected>Unlimited Views</option>
-                <option value="1">1 View (Burn after read)</option>
-                <option value="5">5 Views</option>
-                <option value="10">10 Views</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Optional Password Protection Toggle -->
-          <div class="flex flex-col gap-2 p-3 bg-surface-50/70 rounded-xl border border-white/[0.06]">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i>
-                <span class="text-xs font-bold text-primary">Lock with Password</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-500/10 text-brand-400 border border-brand-500/20 font-semibold">Optional</span>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer select-none">
-                <input type="checkbox" id="studio-enc-toggle" class="sr-only peer">
-                <div class="w-9 h-5 bg-surface-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-500"></div>
-              </label>
-            </div>
-            <div id="studio-password-box" class="hidden pt-1.5">
-              <input type="password" id="studio-password-input" placeholder="Set custom encryption password..." class="input-base text-xs py-2" />
-            </div>
-          </div>
-
-          <div id="studio-error" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-center gap-2">
-            <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i>
-            <span id="studio-error-text"></span>
-          </div>
-
-          <button type="button" id="studio-submit-btn" class="w-full inline-flex items-center justify-center gap-2 font-bold rounded-xl text-sm py-3.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white shadow-glow transition-all hover:scale-[1.01] active:scale-[0.99] focus-ring">
-            <i data-lucide="zap" class="w-4 h-4"></i> Generate Share Code
-            <span class="kbd-hint ml-2 hidden sm:inline-flex">Ctrl + &crarr;</span>
-          </button>
+        <div class="w-full border-t border-default pt-5 mt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-muted hero-stagger-5">
+          <span>6-Char Share Code</span>
+          <span>&bull;</span>
+          <span>Burn After Read</span>
+          <span>&bull;</span>
+          <span>Instant QR</span>
         </div>
 
-        <!-- 2. AI OCR SCAN STUDIO PANE -->
-        <div id="studio-pane-ocr" class="hidden flex flex-col gap-4">
-          <div id="studio-ocr-dropzone" class="ocr-dropzone p-6 sm:p-10 flex flex-col items-center justify-center text-center cursor-pointer select-none">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-3 shadow-sm">
-              <i data-lucide="scan" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base font-bold text-primary mb-1">Drop image or screenshot</h3>
-            <p class="text-xs text-secondary max-w-sm mb-5 leading-relaxed">
-              Extract printed text, cursive handwriting, textbook equations, or receipts.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-2.5">
-              <button id="studio-ocr-browse-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white transition-all shadow-sm">
-                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Choose Image
-              </button>
-              <button id="studio-ocr-paste-btn" type="button" class="action-pill text-xs py-2 px-3">
-                <i data-lucide="clipboard" class="w-3.5 h-3.5"></i> Paste (Ctrl+V)
-              </button>
-              <button id="studio-ocr-sample-btn" type="button" class="action-pill text-xs py-2 px-3 text-brand-400 border-brand-500/30">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Try Sample Note
-              </button>
-            </div>
-            <input type="file" id="studio-ocr-file-input" accept="image/png, image/jpeg, image/jpg, image/webp" class="hidden" />
-          </div>
-
-          <!-- Preview & Action Box -->
-          <div id="studio-ocr-preview-box" class="hidden flex flex-col gap-3">
-            <div class="ocr-preview-box p-3 flex flex-col items-center justify-center relative min-h-[160px] max-h-[260px] overflow-hidden">
-              <div id="studio-ocr-scan-line" class="ocr-scan-line hidden"></div>
-              <img id="studio-ocr-preview-img" alt="Preview" class="max-h-[240px] w-auto max-w-full rounded-lg object-contain" />
-            </div>
-            <div class="flex items-center justify-between gap-2 p-2.5 bg-surface-50 rounded-xl border border-white/[0.06] text-xs">
-              <span id="studio-ocr-filename" class="text-secondary font-mono truncate max-w-[200px]">sample.jpg</span>
-              <div class="flex items-center gap-2">
-                <button type="button" id="studio-ocr-reset-btn" class="action-pill text-red-400">
-                  <i data-lucide="x" class="w-3 h-3"></i> Clear
-                </button>
-                <button type="button" id="studio-ocr-extract-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-500 hover:bg-brand-600 text-white shadow-sm">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Extract Text with AI
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- OCR Progress Indicator -->
-          <div id="studio-ocr-progress" class="hidden flex flex-col gap-2 p-4 rounded-xl bg-brand-500/5 border border-brand-500/20">
-            <div class="flex items-center justify-between text-xs font-bold text-primary">
-              <span class="flex items-center gap-2">
-                <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-brand-400"></i>
-                <span id="studio-ocr-progress-label">Running Vision AI model...</span>
-              </span>
-              <span id="studio-ocr-progress-pct" class="font-mono text-brand-400">0%</span>
-            </div>
-            <div class="ocr-progress-container">
-              <div id="studio-ocr-progress-fill" class="ocr-progress-fill" style="width: 15%;"></div>
-            </div>
-          </div>
-
-          <!-- OCR Result Textarea -->
-          <div id="studio-ocr-result-box" class="hidden flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-primary flex items-center gap-1.5">
-                <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Recognized Text
-              </span>
-              <div class="flex items-center gap-2">
-                <button type="button" id="studio-ocr-copy-btn" class="action-pill">
-                  <i data-lucide="copy" class="w-3 h-3"></i> Copy
-                </button>
-                <button type="button" id="studio-ocr-use-paste-btn" class="action-pill text-brand-400 border-brand-500/30">
-                  <i data-lucide="arrow-right" class="w-3 h-3"></i> Share This Text
-                </button>
-              </div>
-            </div>
-            <textarea id="studio-ocr-text-area" class="input-base min-h-[140px] font-mono text-xs leading-relaxed"></textarea>
-          </div>
-        </div>
-
-        <!-- 3. VOICE DICTATION STUDIO PANE -->
-        <div id="studio-pane-voice" class="hidden flex flex-col gap-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-surface-50 rounded-xl border border-white/[0.06]">
-            <div>
-              <span class="text-xs font-bold text-primary">Transcription Mode</span>
-              <p class="text-[10px] text-muted">Choose verbatim transcription or crisp AI summary:</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="studio-voice-mode-verbatim" class="action-pill text-brand-400 border-brand-500/30 font-bold">
-                Simple (Raw)
-              </button>
-              <button type="button" id="studio-voice-mode-summary" class="action-pill text-secondary">
-                AI Summary
-              </button>
-            </div>
-          </div>
-
-          <div class="flex flex-col items-center justify-center p-8 rounded-2xl bg-surface-50/50 border border-white/[0.06] text-center gap-3">
-            <button id="studio-mic-btn" type="button" class="flex h-16 w-16 items-center justify-center rounded-full bg-brand-500 hover:bg-brand-600 text-white shadow-glow transition-all hover:scale-105 active:scale-95 focus-ring">
-              <i data-lucide="mic" class="w-7 h-7" id="studio-mic-icon"></i>
-            </button>
-            
-            <div id="studio-voice-wave" class="hidden flex items-center justify-center gap-1 h-6">
-              <div class="audio-wave-bar"></div>
-              <div class="audio-wave-bar"></div>
-              <div class="audio-wave-bar"></div>
-              <div class="audio-wave-bar"></div>
-              <div class="audio-wave-bar"></div>
-              <div class="audio-wave-bar"></div>
-              <div class="audio-wave-bar"></div>
-            </div>
-
-            <div>
-              <h4 id="studio-mic-heading" class="text-sm font-bold text-primary">Click Microphone to Speak</h4>
-              <p id="studio-mic-sub" class="text-xs text-secondary mt-0.5">Your speech will transcribe live below.</p>
-            </div>
-          </div>
-
-          <div id="studio-voice-result-box" class="flex flex-col gap-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-secondary uppercase tracking-wider">Dictated Output</span>
-              <button type="button" id="studio-voice-share-btn" class="action-pill text-brand-400 border-brand-500/30">
-                <i data-lucide="zap" class="w-3 h-3"></i> Share Voice Note
-              </button>
-            </div>
-            <textarea id="studio-voice-text" placeholder="Speak into your microphone to populate this text..." class="input-base min-h-[120px] text-xs leading-relaxed font-mono"></textarea>
-          </div>
-        </div>
-
-        <!-- 4. QUICK RECEIVE STUDIO PANE -->
-        <div id="studio-pane-receive" class="hidden flex flex-col items-center justify-center text-center py-6 sm:py-8 gap-5">
-          <div class="flex flex-col items-center max-w-sm">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-400 border border-brand-500/20 mb-3 shadow-sm">
-              <i data-lucide="key-round" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-base font-bold text-primary">Enter 6-Character Share Code</h3>
-            <p class="text-xs text-secondary mt-1">
-              Type the code you generated on your phone or computer to retrieve content.
-            </p>
-          </div>
-
-          <div class="w-full max-w-xs">
-            <input type="text" id="studio-receive-code" placeholder="e.g. 7K2M9P" maxlength="8" class="input-base text-center font-mono text-2xl font-bold tracking-widest uppercase py-3.5 border-brand-500/40 focus:border-brand-500" />
-            <p id="studio-receive-hint" class="text-[11px] text-muted mt-2 font-mono">Press Enter to retrieve</p>
-          </div>
-
-          <button type="button" id="studio-receive-submit-btn" class="inline-flex items-center justify-center gap-2 font-bold rounded-xl text-sm px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white shadow-glow transition-all hover:scale-105 active:scale-95 focus-ring">
-            Open Paste <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Feature Grid (Subtle & Polished) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl relative z-10 mb-12 px-2">
-        <div class="glass-panel p-5 flex flex-col items-start gap-3 hover-lift text-left">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20 shadow-inner-glow" aria-hidden="true">
-            <i data-lucide="zap" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h4 class="text-sm font-bold text-primary">Instant Peer Transfer</h4>
-            <p class="text-xs text-secondary leading-relaxed mt-1">Short codes ready in under a second. No pairing, no installs, no sign-in.</p>
-          </div>
-        </div>
-
-        <div class="glass-panel p-5 flex flex-col items-start gap-3 hover-lift text-left">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-inner-glow" aria-hidden="true">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h4 class="text-sm font-bold text-primary">Zero-Knowledge Privacy</h4>
-            <p class="text-xs text-secondary leading-relaxed mt-1">Client-side Web Crypto AES-256 encryption. Cloudflare servers never see your raw text.</p>
-          </div>
-        </div>
-
-        <div class="glass-panel p-5 flex flex-col items-start gap-3 hover-lift text-left">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 border border-violet-500/20 shadow-inner-glow" aria-hidden="true">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h4 class="text-sm font-bold text-primary">Cloudflare Vision OCR</h4>
-            <p class="text-xs text-secondary leading-relaxed mt-1">High-precision handwriting, LaTeX formulas, Markdown tables &amp; speech summary.</p>
-          </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-xs font-medium text-amber-700 dark:text-amber-300 hero-stagger-5">
+          <span>&#9888;&#65039; OCR &amp; Mic are under construction &mdash; they may not work reliably yet.</span>
         </div>
       </div>
-
-      <!-- Step-by-Step Interactive Guide -->
-      <div id="how-to-use-header" class="relative z-10 w-full max-w-lg mx-auto mb-4 glass-panel p-5 cursor-pointer flex items-center justify-between transition-all select-none hover:border-brand-500/30" role="button" aria-expanded="false" aria-controls="timeline-container" tabindex="0">
-        <div class="text-left">
-          <h2 class="text-lg sm:text-xl font-bold text-primary tracking-tight">How Pastely Works</h2>
-          <p class="text-xs text-secondary mt-0.5" id="accordion-helper-text">Click to reveal step-by-step transfer guide</p>
-        </div>
-        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20" id="accordion-chevron-wrapper">
-          <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300" id="accordion-chevron"></i>
-        </div>
-      </div>
-
-      <!-- Collapsible Timeline Container -->
-      <div id="timeline-container" class="w-full max-w-lg mx-auto overflow-hidden transition-all duration-300 max-h-0 opacity-0 pointer-events-none mb-12">
-        <div id="timeline-section" class="scroll-mt-24 px-2 py-4">
-          <div class="relative flex flex-col gap-6 text-left border-l border-white/[0.08] ml-4 pl-7">
-            
-            <!-- Step 1 -->
-            <div id="step-1" class="timeline-step relative p-3 rounded-xl">
-              <div class="timeline-number absolute -left-[39px] top-3 flex h-7 w-7 items-center justify-center rounded-full bg-surface-100 text-secondary font-bold text-xs border border-white/[0.08]">1</div>
-              <div>
-                <h3 class="text-sm font-bold text-primary">1. Paste text, drop an image, or speak</h3>
-                <p class="text-xs text-secondary leading-relaxed mt-1">Enter your links, notes, code, or run AI image-to-text scanning.</p>
-              </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div id="step-2" class="timeline-step relative p-3 rounded-xl">
-              <div class="timeline-number absolute -left-[39px] top-3 flex h-7 w-7 items-center justify-center rounded-full bg-surface-100 text-secondary font-bold text-xs border border-white/[0.08]">2</div>
-              <div>
-                <h3 class="text-sm font-bold text-primary flex items-center gap-2">
-                  2. Optional Zero-Knowledge Encryption
-                </h3>
-                <p class="text-xs text-secondary leading-relaxed mt-1">Lock with a custom password if you need end-to-end security.</p>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div id="step-3" class="timeline-step relative p-3 rounded-xl">
-              <div class="timeline-number absolute -left-[39px] top-3 flex h-7 w-7 items-center justify-center rounded-full bg-surface-100 text-secondary font-bold text-xs border border-white/[0.08]">3</div>
-              <div>
-                <h3 class="text-sm font-bold text-primary">3. Get your 6-character short code</h3>
-                <p class="text-xs text-secondary leading-relaxed mt-1">Pastely gives you a clean code like <code class="px-1.5 py-0.5 rounded bg-surface-100 font-mono text-brand-400 font-bold">7K2M9P</code> or a QR code.</p>
-              </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div id="step-4" class="timeline-step relative p-3 rounded-xl">
-              <div class="timeline-number absolute -left-[39px] top-3 flex h-7 w-7 items-center justify-center rounded-full bg-surface-100 text-secondary font-bold text-xs border border-white/[0.08]">4</div>
-              <div>
-                <h3 class="text-sm font-bold text-primary">4. Open instantly on another device</h3>
-                <p class="text-xs text-secondary leading-relaxed mt-1">Enter the code on your phone, tablet, or secondary PC to read and copy.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
     </div>
   `;
 
-  // Bind Unified Studio Tab Switching
-  const tabs = [
-    { btn: document.getElementById('tab-btn-paste'), pane: document.getElementById('studio-pane-paste') },
-    { btn: document.getElementById('tab-btn-ocr'), pane: document.getElementById('studio-pane-ocr') },
-    { btn: document.getElementById('tab-btn-voice'), pane: document.getElementById('studio-pane-voice') },
-    { btn: document.getElementById('tab-btn-receive'), pane: document.getElementById('studio-pane-receive') }
+  lucide.createIcons();
+  initHeroStageAnimation();
+  initHeroTextLoop();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initHeroTextLoop() {
+  const host = document.getElementById('hero-device-loop');
+  if (!host) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const words = ['devices.', 'laptops.', 'mobile.', 'tablets.'];
+  let idx = 0;
+
+  const timer = setInterval(() => {
+    if (!document.body.contains(host)) {
+      clearInterval(timer);
+      return;
+    }
+    if (document.hidden) return;
+
+    const current = host.querySelector('.hero-loop-item.is-active');
+    idx = (idx + 1) % words.length;
+
+    const next = document.createElement('span');
+    next.className = 'hero-loop-item is-enter';
+    next.textContent = words[idx];
+    host.appendChild(next);
+
+    void next.offsetWidth;
+    if (current) {
+      current.classList.remove('is-active');
+      current.classList.add('is-exit');
+      setTimeout(() => current.remove(), 450);
+    }
+    next.classList.remove('is-enter');
+    next.classList.add('is-active');
+  }, 2200);
+}
+
+function initHeroStageAnimation() {
+  const TEXT = 'ssh deploy@10.0.4.12 -p 2222';
+  const CODE = '4729';
+  const typed = document.getElementById('pastely-stage-typed');
+  const code = document.getElementById('pastely-stage-code');
+  const pin = document.getElementById('pastely-stage-pin');
+  const got = document.getElementById('pastely-stage-got');
+  const send = document.getElementById('pastely-stage-send');
+  const beam = document.getElementById('pastely-stage-beam');
+  if (!typed || !code || !pin || !got || !send || !beam) return;
+
+  const slot = (host) => {
+    host.innerHTML = '';
+    return [...CODE].map((c) => {
+      const d = document.createElement('div');
+      d.className = 'pastely-stage-d';
+      d.innerHTML = '<s>' + c + '</s>';
+      host.appendChild(d);
+      return d;
+    });
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let codeD = slot(code);
+  let pinD = slot(pin);
+
+  if (reduce) {
+    typed.textContent = TEXT;
+    [...codeD, ...pinD].forEach((d) => d.classList.add('on'));
+    got.classList.add('show');
+    return;
+  }
+
+  let running = !document.hidden;
+  const onVis = () => { running = !document.hidden; };
+  document.addEventListener('visibilitychange', onVis);
+
+  (async function loop() {
+    while (document.body.contains(typed)) {
+      typed.textContent = '';
+      got.classList.remove('show');
+      codeD = slot(code);
+      pinD = slot(pin);
+      await sleep(1100);
+      if (!document.body.contains(typed)) break;
+
+      for (const ch of TEXT) {
+        if (!document.body.contains(typed)) break;
+        typed.textContent += ch;
+        await sleep(45 + Math.random() * 40);
+      }
+      await sleep(500);
+      if (!document.body.contains(typed)) break;
+
+      send.classList.add('press');
+      await sleep(180);
+      send.classList.remove('press');
+
+      for (const d of codeD) {
+        d.classList.add('on');
+        await sleep(140);
+      }
+      await sleep(500);
+      if (!document.body.contains(typed)) break;
+
+      beam.classList.remove('go');
+      void beam.offsetWidth;
+      beam.classList.add('go');
+      await sleep(500);
+
+      for (const d of pinD) {
+        d.classList.add('on');
+        await sleep(260);
+      }
+      await sleep(350);
+      got.classList.add('show');
+      await sleep(4200);
+
+      while (!running && document.body.contains(typed)) {
+        await sleep(300);
+      }
+    }
+    document.removeEventListener('visibilitychange', onVis);
+  })();
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
   ];
 
-  tabs.forEach(({ btn, pane }) => {
-    if (!btn || !pane) return;
-    btn.addEventListener('click', () => {
-      tabs.forEach(t => {
-        t.btn.classList.remove('active');
-        t.btn.setAttribute('aria-selected', 'false');
-        t.pane.classList.add('hidden');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      pane.classList.remove('hidden');
-    });
-  });
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
 
-  // Wire Tab 1: Text Paste Logic
-  const pasteContent = document.getElementById('studio-paste-content');
-  const pasteCounter = document.getElementById('studio-char-counter');
-  const pasteClearBtn = document.getElementById('studio-quick-clear-btn');
-  const pasteClipBtn = document.getElementById('studio-quick-paste-btn');
-  const encToggle = document.getElementById('studio-enc-toggle');
-  const passwordBox = document.getElementById('studio-password-box');
-  const passwordInput = document.getElementById('studio-password-input');
-  const studioSubmitBtn = document.getElementById('studio-submit-btn');
-  const studioError = document.getElementById('studio-error');
-  const studioErrorText = document.getElementById('studio-error-text');
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
 
-  if (pasteContent && pasteCounter) {
-    pasteContent.addEventListener('input', () => {
-      pasteCounter.innerText = `${pasteContent.value.length.toLocaleString()} / 100,000`;
-    });
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  if (pasteClearBtn && pasteContent) {
-    pasteClearBtn.addEventListener('click', () => {
-      pasteContent.value = '';
-      if (pasteCounter) pasteCounter.innerText = '0 / 100,000';
-    });
-  }
-
-  if (pasteClipBtn && pasteContent) {
-    pasteClipBtn.addEventListener('click', async () => {
-      try {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          pasteContent.value = text;
-          if (pasteCounter) pasteCounter.innerText = `${text.length.toLocaleString()} / 100,000`;
-        }
-      } catch (e) {
-        pasteContent.focus();
-      }
-    });
-  }
-
-  if (encToggle && passwordBox) {
-    encToggle.addEventListener('change', () => {
-      if (encToggle.checked) {
-        passwordBox.classList.remove('hidden');
-        if (passwordInput) passwordInput.focus();
-      } else {
-        passwordBox.classList.add('hidden');
-      }
-    });
-  }
-
-  const handleStudioSubmit = async () => {
-    if (!pasteContent) return;
-    studioError.classList.add('hidden');
-    const content = pasteContent.value.trim();
-    if (!content) {
-      studioErrorText.innerText = 'Please enter or paste some content first.';
-      studioError.classList.remove('hidden');
-      return;
-    }
-
-    const byteSize = new TextEncoder().encode(content).length;
-    if (byteSize > 102400) {
-      studioErrorText.innerText = `Content too large (${(byteSize / 1024).toFixed(1)} KB). Maximum is 100 KB.`;
-      studioError.classList.remove('hidden');
-      return;
-    }
-
-    studioSubmitBtn.disabled = true;
-    studioSubmitBtn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Encrypting &amp; Uploading...';
-    lucide.createIcons();
-
-    try {
-      const expiresIn = document.getElementById('studio-paste-expiry').value;
-      const maxViewsSelect = document.getElementById('studio-paste-views').value;
-      const maxViews = maxViewsSelect === 'null' ? null : parseInt(maxViewsSelect, 10);
-      const isEncrypted = encToggle && encToggle.checked;
-
-      let ciphertext = content;
-      let iv = 'plain';
-
-      if (isEncrypted) {
-        const password = passwordInput ? passwordInput.value : '';
-        if (!password) throw new Error('Encryption password is required.');
-        const salt = window.crypto.getRandomValues(new Uint8Array(16));
-        const cryptoKey = await deriveKeyFromPassword(password, salt);
-        const encrypted = await encryptData(content, cryptoKey);
-        ciphertext = encrypted.ciphertext;
-        iv = bufferToBase64Url(salt.buffer) + '$' + encrypted.iv;
-      }
-
-      const res = await fetch(`${API_BASE}/api/paste`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          encryptedPayload: ciphertext,
-          iv,
-          contentType: 'text/plain',
-          size: byteSize,
-          expiresIn,
-          maxViews
-        })
-      });
-
-      if (!res.ok) {
-        const errResp = await res.json().catch(() => ({}));
-        throw new Error(errResp.message || 'Failed to create paste.');
-      }
-
-      const response = await res.json();
-      addHistoryEntry({
-        code: response.code,
-        title: null,
-        expiresAt: response.expiresAt,
-        deleteToken: response.deleteToken,
-        shareUrl: `${window.location.origin}/index.html#/view/${response.code}`
-      });
-
-      window.location.hash = `#/created/${response.code}`;
-    } catch (err) {
-      studioErrorText.innerText = err.message || 'Transfer failed.';
-      studioError.classList.remove('hidden');
-      studioSubmitBtn.disabled = false;
-      studioSubmitBtn.innerHTML = '<i data-lucide="zap" class="w-4 h-4"></i> Generate Share Code';
-      lucide.createIcons();
-    }
-  };
-
-  if (studioSubmitBtn) studioSubmitBtn.addEventListener('click', handleStudioSubmit);
-
-  // Keyboard shortcut Ctrl+Enter to submit
-  if (pasteContent) {
-    pasteContent.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        e.preventDefault();
-        handleStudioSubmit();
-      }
-    });
-  }
-
-  // Wire Tab 2: OCR Studio Pane
-  const ocrDropzone = document.getElementById('studio-ocr-dropzone');
-  const ocrFileInput = document.getElementById('studio-ocr-file-input');
-  const ocrBrowseBtn = document.getElementById('studio-ocr-browse-btn');
-  const ocrPasteBtn = document.getElementById('studio-ocr-paste-btn');
-  const ocrSampleBtn = document.getElementById('studio-ocr-sample-btn');
-  const ocrPreviewBox = document.getElementById('studio-ocr-preview-box');
-  const ocrPreviewImg = document.getElementById('studio-ocr-preview-img');
-  const ocrFilename = document.getElementById('studio-ocr-filename');
-  const ocrResetBtn = document.getElementById('studio-ocr-reset-btn');
-  const ocrExtractBtn = document.getElementById('studio-ocr-extract-btn');
-  const ocrProgress = document.getElementById('studio-ocr-progress');
-  const ocrProgressFill = document.getElementById('studio-ocr-progress-fill');
-  const ocrProgressPct = document.getElementById('studio-ocr-progress-pct');
-  const ocrResultBox = document.getElementById('studio-ocr-result-box');
-  const ocrTextArea = document.getElementById('studio-ocr-text-area');
-  const ocrCopyBtn = document.getElementById('studio-ocr-copy-btn');
-  const ocrUsePasteBtn = document.getElementById('studio-ocr-use-paste-btn');
-  const ocrScanLine = document.getElementById('studio-ocr-scan-line');
-
-  let studioCurrentOcrBase64 = null;
-
-  const loadOcrImage = (dataUrl, name) => {
-    studioCurrentOcrBase64 = dataUrl;
-    ocrPreviewImg.src = dataUrl;
-    ocrFilename.innerText = name || 'image.jpg';
-    ocrDropzone.classList.add('hidden');
-    ocrPreviewBox.classList.remove('hidden');
-    ocrResultBox.classList.add('hidden');
-    ocrProgress.classList.add('hidden');
-  };
-
-  if (ocrBrowseBtn && ocrFileInput) {
-    ocrBrowseBtn.addEventListener('click', () => ocrFileInput.click());
-    ocrFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (ev) => loadOcrImage(ev.target.result, file.name);
-        reader.readAsDataURL(file);
-      }
-    });
-  }
-
-  if (ocrSampleBtn) {
-    ocrSampleBtn.addEventListener('click', () => {
-      const sample = createSampleOcrDataUrl();
-      loadOcrImage(sample, 'physics_formula_sample.jpg');
-    });
-  }
-
-  if (ocrPasteBtn) {
-    ocrPasteBtn.addEventListener('click', async () => {
-      try {
-        const items = await navigator.clipboard.read();
-        for (const item of items) {
-          const imageType = item.types.find(t => t.startsWith('image/'));
-          if (imageType) {
-            const blob = await item.getType(imageType);
-            const reader = new FileReader();
-            reader.onload = (ev) => loadOcrImage(ev.target.result, 'clipboard_image.png');
-            reader.readAsDataURL(blob);
-            return;
-          }
-        }
-      } catch (err) {}
-    });
-  }
-
-  if (ocrResetBtn) {
-    ocrResetBtn.addEventListener('click', () => {
-      studioCurrentOcrBase64 = null;
-      ocrPreviewBox.classList.add('hidden');
-      ocrResultBox.classList.add('hidden');
-      ocrProgress.classList.add('hidden');
-      ocrDropzone.classList.remove('hidden');
-    });
-  }
-
-  if (ocrExtractBtn) {
-    ocrExtractBtn.addEventListener('click', async () => {
-      if (!studioCurrentOcrBase64) return;
-      ocrExtractBtn.disabled = true;
-      ocrProgress.classList.remove('hidden');
-      ocrScanLine.classList.remove('hidden');
-      ocrProgressFill.style.width = '35%';
-      ocrProgressPct.innerText = '35%';
-
-      try {
-        const res = await fetch(`${API_BASE}/api/ai/ocr`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: studioCurrentOcrBase64 })
-        });
-
-        ocrProgressFill.style.width = '85%';
-        ocrProgressPct.innerText = '85%';
-
-        if (!res.ok) {
-          throw new Error('Cloudflare Vision AI extraction failed. Falling back to local OCR.');
-        }
-
-        const data = await res.json();
-        ocrProgressFill.style.width = '100%';
-        ocrProgressPct.innerText = '100%';
-
-        ocrTextArea.value = data.text || '';
-        ocrResultBox.classList.remove('hidden');
-      } catch (err) {
-        // Fallback to local browser Tesseract
-        try {
-          await loadTesseractEngine();
-          const tRes = await Tesseract.recognize(studioCurrentOcrBase64, 'eng');
-          ocrTextArea.value = (tRes?.data?.text || '').trim();
-          ocrResultBox.classList.remove('hidden');
-        } catch (tErr) {
-          alert('Could not extract text from this image: ' + err.message);
-        }
-      } finally {
-        ocrExtractBtn.disabled = false;
-        ocrScanLine.classList.add('hidden');
-        ocrProgress.classList.add('hidden');
-      }
-    });
-  }
-
-  if (ocrCopyBtn && ocrTextArea) {
-    ocrCopyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(ocrTextArea.value);
-      ocrCopyBtn.innerHTML = '<i data-lucide="check" class="w-3 h-3 text-emerald-400"></i> Copied!';
-      lucide.createIcons();
-      setTimeout(() => {
-        ocrCopyBtn.innerHTML = '<i data-lucide="copy" class="w-3 h-3"></i> Copy';
-        lucide.createIcons();
-      }, 1500);
-    });
-  }
-
-  if (ocrUsePasteBtn && ocrTextArea) {
-    ocrUsePasteBtn.addEventListener('click', () => {
-      const text = ocrTextArea.value;
-      if (text && pasteContent) {
-        pasteContent.value = text;
-        if (pasteCounter) pasteCounter.innerText = `${text.length.toLocaleString()} / 100,000`;
-        // Switch to Paste tab
-        document.getElementById('tab-btn-paste').click();
-      }
-    });
-  }
-
-  // Wire Tab 3: Voice Studio Pane
-  const voiceMicBtn = document.getElementById('studio-mic-btn');
-  const voiceMicIcon = document.getElementById('studio-mic-icon');
-  const voiceMicHeading = document.getElementById('studio-mic-heading');
-  const voiceWave = document.getElementById('studio-voice-wave');
-  const voiceText = document.getElementById('studio-voice-text');
-  const voiceShareBtn = document.getElementById('studio-voice-share-btn');
-  const modeVerbatimBtn = document.getElementById('studio-voice-mode-verbatim');
-  const modeSummaryBtn = document.getElementById('studio-voice-mode-summary');
-
-  let isRecording = false;
-  let recognitionInstance = null;
-  let voiceMode = 'verbatim';
-
-  if (modeVerbatimBtn && modeSummaryBtn) {
-    modeVerbatimBtn.addEventListener('click', () => {
-      voiceMode = 'verbatim';
-      modeVerbatimBtn.classList.add('text-brand-400', 'border-brand-500/30', 'font-bold');
-      modeVerbatimBtn.classList.remove('text-secondary');
-      modeSummaryBtn.classList.remove('text-brand-400', 'border-brand-500/30', 'font-bold');
-      modeSummaryBtn.classList.add('text-secondary');
-    });
-
-    modeSummaryBtn.addEventListener('click', () => {
-      voiceMode = 'summarize';
-      modeSummaryBtn.classList.add('text-brand-400', 'border-brand-500/30', 'font-bold');
-      modeSummaryBtn.classList.remove('text-secondary');
-      modeVerbatimBtn.classList.remove('text-brand-400', 'border-brand-500/30', 'font-bold');
-      modeVerbatimBtn.classList.add('text-secondary');
-    });
-  }
-
-  if (voiceMicBtn) {
-    voiceMicBtn.addEventListener('click', () => {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert('Web Speech recognition is not supported in this browser. Please use Chrome, Edge, or Safari.');
-        return;
-      }
-
-      if (!isRecording) {
-        recognitionInstance = new SpeechRecognition();
-        recognitionInstance.continuous = true;
-        recognitionInstance.interimResults = true;
-        recognitionInstance.lang = 'en-US';
-
-        recognitionInstance.onstart = () => {
-          isRecording = true;
-          voiceMicBtn.classList.add('mic-recording-pulse', 'bg-red-500');
-          voiceMicBtn.classList.remove('bg-brand-500');
-          voiceMicHeading.innerText = 'Listening... Speak now';
-          voiceWave.classList.remove('hidden');
-        };
-
-        recognitionInstance.onresult = (event) => {
-          let transcript = '';
-          for (let i = 0; i < event.results.length; i++) {
-            transcript += event.results[i][0].transcript;
-          }
-          if (voiceText) voiceText.value = transcript;
-        };
-
-        recognitionInstance.onerror = () => {
-          stopRecording();
-        };
-
-        recognitionInstance.onend = () => {
-          stopRecording();
-        };
-
-        recognitionInstance.start();
-      } else {
-        stopRecording();
-      }
-    });
-  }
-
-  const stopRecording = async () => {
-    if (recognitionInstance) {
-      try { recognitionInstance.stop(); } catch (e) {}
-    }
-    isRecording = false;
-    if (voiceMicBtn) {
-      voiceMicBtn.classList.remove('mic-recording-pulse', 'bg-red-500');
-      voiceMicBtn.classList.add('bg-brand-500');
-    }
-    if (voiceMicHeading) voiceMicHeading.innerText = 'Click Microphone to Speak';
-    if (voiceWave) voiceWave.classList.add('hidden');
-
-    // If summary mode was chosen, summarize with Cloudflare Workers AI
-    if (voiceMode === 'summarize' && voiceText && voiceText.value.trim().length > 10) {
-      const raw = voiceText.value;
-      voiceText.value = 'Distilling with Cloudflare AI...';
-      try {
-        const res = await fetch(`${API_BASE}/api/ai/summarize`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: raw, mode: 'summarize' })
-        });
-        if (res.ok) {
-          const sData = await res.json();
-          voiceText.value = sData.text || raw;
-        } else {
-          voiceText.value = raw;
-        }
-      } catch (err) {
-        voiceText.value = raw;
-      }
-    }
-  };
-
-  if (voiceShareBtn && voiceText) {
-    voiceShareBtn.addEventListener('click', () => {
-      const text = voiceText.value;
-      if (text && pasteContent) {
-        pasteContent.value = text;
-        if (pasteCounter) pasteCounter.innerText = `${text.length.toLocaleString()} / 100,000`;
-        document.getElementById('tab-btn-paste').click();
-      }
-    });
-  }
-
-  // Wire Tab 4: Quick Receive Code
-  const receiveInput = document.getElementById('studio-receive-code');
-  const receiveBtn = document.getElementById('studio-receive-submit-btn');
-
-  const handleReceiveSubmit = () => {
-    if (!receiveInput) return;
-    const code = receiveInput.value.toUpperCase().trim();
-    if (!code) return;
-    window.location.hash = `#/view/${code}`;
-  };
-
-  if (receiveBtn) receiveBtn.addEventListener('click', handleReceiveSubmit);
-  if (receiveInput) {
-    receiveInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleReceiveSubmit();
-      }
-    });
-  }
-
-  // Accordion Expand/Collapse Logic for How to use
-  const accordionHeader = document.getElementById('how-to-use-header');
-  const accordionContainer = document.getElementById('timeline-container');
-  const accordionChevron = document.getElementById('accordion-chevron');
-  const helperText = document.getElementById('accordion-helper-text');
-
-  if (accordionHeader && accordionContainer && accordionChevron) {
-    const toggleAccordion = () => {
-      const isCollapsed = accordionContainer.classList.contains('max-h-0');
-      if (isCollapsed) {
-        accordionContainer.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
-        accordionContainer.classList.add('max-h-[1000px]', 'opacity-100');
-        accordionChevron.classList.add('rotate-180');
-        accordionHeader.setAttribute('aria-expanded', 'true');
-        if (helperText) helperText.innerText = 'Click to collapse guide';
-      } else {
-        accordionContainer.classList.remove('max-h-[1000px]', 'opacity-100');
-        accordionContainer.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
-        accordionChevron.classList.remove('rotate-180');
-        accordionHeader.setAttribute('aria-expanded', 'false');
-        if (helperText) helperText.innerText = 'Click to reveal step-by-step guide';
-      }
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
     };
-    accordionHeader.addEventListener('click', toggleAccordion);
-    accordionHeader.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleAccordion();
-      }
-    });
   }
 
-  lucide.createIcons();
-  initScrollReveals();
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
+
 
 // 11. Create Page
 function renderCreatePage() {
   appContainer.innerHTML = `
-    <div class="max-w-4xl w-full mx-auto animate-fade-in flex flex-col gap-6">
-      <!-- Header & Navigation Tabs -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">Create Paste</h1>
-          <p class="text-xs sm:text-sm text-secondary mt-1">Your content is fully encrypted in the browser before leaving.</p>
-        </div>
-
-        <div class="flex items-center gap-1.5 p-1 bg-surface-100 border border-surface rounded-xl self-start sm:self-auto">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-500 text-white shadow-sm">
-            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Manual Text
-          </span>
-          <a href="#/ocr" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-secondary hover:text-primary transition-colors">
-            <i data-lucide="scan-text" class="w-3.5 h-3.5"></i> OCR Scan
-          </a>
-          <a href="#/voice" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-secondary hover:text-primary transition-colors">
-            <i data-lucide="mic" class="w-3.5 h-3.5"></i> Voice
-          </a>
-          <a href="#/join" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-secondary hover:text-primary transition-colors">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> Receive
-          </a>
-        </div>
+    <div class="max-w-3xl w-full mx-auto animate-fade-in flex flex-col gap-6">
+      <!-- Header -->
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-primary tracking-tight">Create Paste</h1>
+        <p class="text-sm text-secondary mt-1">Your content is encrypted in the browser before leaving.</p>
       </div>
 
-      <div id="create-error" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2.5">
+      <div id="create-error" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-[var(--status-danger)] text-sm flex items-start gap-2.5">
         <i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
         <div id="create-error-text"></div>
       </div>
 
       <form id="create-form" class="flex flex-col gap-6">
-        <div class="glass-card noise-overlay rounded-2xl p-6 md:p-8 flex flex-col gap-5">
+        <div class="terminal-surface p-6 md:p-8 flex flex-col gap-5">
           <!-- Title Input -->
           <div class="flex flex-col gap-1.5">
-            <label class="text-xs font-semibold text-[#9498b0] tracking-wider uppercase ml-1">Title (Optional)</label>
+            <label class="text-[13px] font-medium text-secondary ml-0.5">Title (Optional)</label>
             <div class="relative">
-              <input type="text" id="paste-title" placeholder="Give your paste a title..." class="input-base pl-11" />
-              <span class="absolute left-4 text-muted pointer-events-none flex items-center justify-center">
+              <input type="text" id="paste-title" placeholder="Give your paste a title..." class="input-base pl-10" />
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none flex items-center justify-center">
                 <i data-lucide="type" class="w-4 h-4"></i>
               </span>
             </div>
@@ -1536,14 +968,14 @@ function renderCreatePage() {
 
           <!-- Content Textarea -->
           <div class="flex flex-col gap-1.5 relative">
-            <div class="flex justify-between items-center ml-1">
-              <label class="text-xs font-semibold text-[#9498b0] tracking-wider uppercase">Content</label>
-              <span id="char-counter" class="text-[10px] font-mono text-muted">0 / 100,000</span>
+            <div class="flex justify-between items-center ml-0.5">
+              <label class="text-[13px] font-medium text-secondary">Content</label>
+              <span id="char-counter" class="text-xs font-mono text-muted tabular-nums">0 / 100,000</span>
             </div>
             <div class="relative rounded-xl" id="drop-zone">
               <textarea id="paste-content" placeholder="Paste or drop your text, code, links or notes here..." class="input-base min-h-[220px] font-mono leading-relaxed" required></textarea>
               <div id="drag-overlay" class="hidden absolute inset-0 bg-brand-500/10 backdrop-blur-md flex flex-col items-center justify-center border-2 border-dashed border-brand-500 rounded-xl pointer-events-none z-10">
-                <i data-lucide="upload" class="w-10 h-10 text-brand-400 mb-2 animate-bounce"></i>
+                <i data-lucide="upload" class="w-10 h-10 text-brand-400 mb-2 transition-transform duration-200 ease-out"></i>
                 <span class="text-primary font-bold text-sm">Drop text or file here</span>
               </div>
             </div>
@@ -1575,6 +1007,21 @@ function renderCreatePage() {
                 <option value="10">10 Views</option>
                 <option value="25">25 Views</option>
               </select>
+            </div>
+          </div>
+
+          <!-- Share Code Length Selector (4–8 chars, default 4) -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-t border-b border-default">
+            <div class="flex flex-col gap-0.5 text-left">
+              <span class="text-[13px] font-medium text-primary">Share Code Length</span>
+              <span class="text-xs text-muted">Choose 4–8 characters (default: 4)</span>
+            </div>
+            <div id="code-length-selector" class="studio-tabs-bar self-start sm:self-auto" role="radiogroup" aria-label="Share code length">
+              <button type="button" class="studio-tab active font-mono text-xs px-3 py-1.5" data-length="4" aria-checked="true" role="radio">4</button>
+              <button type="button" class="studio-tab font-mono text-xs px-3 py-1.5" data-length="5" aria-checked="false" role="radio">5</button>
+              <button type="button" class="studio-tab font-mono text-xs px-3 py-1.5" data-length="6" aria-checked="false" role="radio">6</button>
+              <button type="button" class="studio-tab font-mono text-xs px-3 py-1.5" data-length="7" aria-checked="false" role="radio">7</button>
+              <button type="button" class="studio-tab font-mono text-xs px-3 py-1.5" data-length="8" aria-checked="false" role="radio">8</button>
             </div>
           </div>
 
@@ -1739,6 +1186,16 @@ function renderCreatePage() {
 
   // Submit form handler
   const form = document.getElementById('create-form');
+  document.querySelectorAll('#code-length-selector .studio-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#code-length-selector .studio-tab').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-checked', 'true');
+    });
+  });
   const errorDiv = document.getElementById('create-error');
   const errorText = document.getElementById('create-error-text');
   const submitBtn = document.getElementById('submit-btn');
@@ -1791,7 +1248,8 @@ function renderCreatePage() {
         size: byteSize,
         expiresIn: expiresIn,
         maxViews: maxViews,
-        code: customCode || undefined
+        code: customCode || undefined,
+        codeLength: customCode ? undefined : Number(document.querySelector('#code-length-selector .studio-tab.active')?.dataset.length || 4)
       };
 
       const res = await fetch(`${API_BASE}/api/paste`, {
@@ -1826,6 +1284,127 @@ function renderCreatePage() {
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 11b. OCR Page (Optical Character Recognition - Pastely v1.2.0)
@@ -1896,7 +1475,7 @@ function renderOCRPage() {
 
           <div class="mt-6 flex items-center gap-2 text-[11px] text-muted">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>100% Private Client-Side OCR • Images never leave your device</span>
+            <span>100% Private Client-Side OCR â€¢ Images never leave your device</span>
           </div>
 
           <!-- Hidden inputs -->
@@ -1938,9 +1517,9 @@ function renderOCRPage() {
                 <i data-lucide="sliders" class="w-3.5 h-3.5 text-brand-400"></i> Mode:
               </label>
               <select id="ocr-mode-select" class="input-base cursor-pointer text-xs py-1.5 px-2.5 max-w-[250px]">
-                <option value="handwriting" selected>✍️ Handwriting / Note (High-Contrast)</option>
-                <option value="auto">⚡ Auto (Padding & Contrast)</option>
-                <option value="document">📄 Printed Document / Screenshot / Code</option>
+                <option value="handwriting" selected>âœï¸ Handwriting / Note (High-Contrast)</option>
+                <option value="auto">âš¡ Auto (Padding & Contrast)</option>
+                <option value="document">ðŸ“„ Printed Document / Screenshot / Code</option>
               </select>
             </div>
             <span class="text-[11px] text-muted">
@@ -2194,7 +1773,7 @@ function renderOCRPage() {
       // Extract image dimensions
       const img = new Image();
       img.onload = () => {
-        imgDimEl.innerText = `${img.naturalWidth} × ${img.naturalHeight}px`;
+        imgDimEl.innerText = `${img.naturalWidth} Ã— ${img.naturalHeight}px`;
       };
       img.onerror = () => {
         showError('The uploaded file appears to be corrupted or is not a valid image.');
@@ -2491,7 +2070,8 @@ function renderOCRPage() {
         size: byteSize,
         expiresIn: expiresIn,
         maxViews: maxViews,
-        code: customCode || undefined
+        code: customCode || undefined,
+        codeLength: customCode ? undefined : Number(document.querySelector('#code-length-selector .studio-tab.active')?.dataset.length || 4)
       };
 
       const res = await fetch(`${API_BASE}/api/paste`, {
@@ -2526,6 +2106,127 @@ function renderOCRPage() {
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 11c. Voice Dictation & AI Summarizer Page (Pastely v1.2.0)
@@ -2850,7 +2551,7 @@ function renderVoicePage() {
       console.warn('[AI Summarize error]:', err);
       // Fallback: simple client-side clean formatting
       const lines = textToSummarize.split('. ').map(s => s.trim()).filter(Boolean);
-      const fallbackClean = lines.map(line => `• ${line.charAt(0).toUpperCase() + line.slice(1)}`).join('\n');
+      const fallbackClean = lines.map(line => `â€¢ ${line.charAt(0).toUpperCase() + line.slice(1)}`).join('\n');
       summarizedText = fallbackClean;
       textArea.value = summarizedText;
       charCounter.innerText = `${summarizedText.length.toLocaleString()} / 100,000`;
@@ -3069,7 +2770,8 @@ function renderVoicePage() {
         size: byteSize,
         expiresIn: expiresIn,
         maxViews: maxViews,
-        code: customCode || undefined
+        code: customCode || undefined,
+        codeLength: customCode ? undefined : Number(document.querySelector('#code-length-selector .studio-tab.active')?.dataset.length || 4)
       };
 
       const res = await fetch(`${API_BASE}/api/paste`, {
@@ -3104,32 +2806,157 @@ function renderVoicePage() {
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 12. Success Page
 function renderSuccessPage(code) {
+  const animatedChars = String(code).split('').map((ch, idx) =>
+    `<span class="code-char-reveal" style="animation-delay: ${idx * 30}ms">${ch}</span>`
+  ).join('');
+
   appContainer.innerHTML = `
-    <div class="max-w-2xl w-full mx-auto animate-fade-in flex flex-col gap-8 items-center text-center">
-      <div class="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/10 border-2 border-emerald-500 text-emerald-400">
-        <i data-lucide="check" class="w-10 h-10 stroke-[3px]"></i>
+    <div class="max-w-2xl w-full mx-auto animate-fade-in flex flex-col gap-6 items-center text-center">
+      <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-tint)] border border-[var(--brand-primary)] text-brand">
+        <i data-lucide="check" class="w-7 h-7 stroke-[2.5px]"></i>
       </div>
 
       <div>
-        <h1 class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">Paste Created!</h1>
-        <p class="text-sm text-secondary mt-1 max-w-md">
-          Retrieve it from any device using the code below, or share the direct link.
+        <h1 class="text-2xl md:text-3xl font-bold text-primary tracking-tight">Paste Created</h1>
+        <p class="text-sm text-secondary mt-1.5 max-w-md">
+          Retrieve it from any device using the <span class="font-mono text-primary">${code.length}-character</span> code below, or share the direct link.
         </p>
       </div>
 
       <div class="w-full">
-        <div id="success-code-container" class="glass-card noise-overlay rounded-2xl flex flex-col items-center p-8 gap-6 border-brand-500/10 bg-brand-500/5 select-all">
-          <span class="code-chip font-bold font-mono tracking-widest leading-none">${code}</span>
+        <div id="success-code-container" class="terminal-surface flex flex-col items-center p-6 sm:p-8 gap-5 border-[var(--brand-primary)] select-all">
+          <span class="code-chip leading-none">${animatedChars}</span>
 
-          <div class="flex flex-wrap items-center justify-center gap-3 w-full">
-            <button id="copy-code-btn" class="font-semibold bg-surface-300 border-surface-400 inline-flex items-center justify-center rounded-xl text-xs px-3 py-2 gap-1.5 hover:bg-surface-200">
+          <div class="flex flex-wrap items-center justify-center gap-2.5 w-full">
+            <button id="copy-code-btn" class="btn-secondary text-xs">
               <i data-lucide="copy" class="w-4 h-4" id="copy-code-icon"></i> <span id="copy-code-text">Copy Code</span>
             </button>
-            <button id="copy-link-btn" class="font-semibold bg-surface-300 border-surface-400 inline-flex items-center justify-center rounded-xl text-xs px-3 py-2 gap-1.5 hover:bg-surface-200">
+            <button id="copy-link-btn" class="btn-secondary text-xs">
               <i data-lucide="link" class="w-4 h-4" id="copy-link-icon"></i> <span id="copy-link-text">Copy Share Link</span>
             </button>
           </div>
@@ -3137,18 +2964,14 @@ function renderSuccessPage(code) {
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
-        <button id="show-qr-btn" class="w-full inline-flex items-center justify-center font-medium rounded-xl text-sm px-5 py-3 bg-surface-200 hover:bg-surface-300 border border-surface-400 gap-2">
+        <button id="show-qr-btn" class="btn-secondary w-full">
           <i data-lucide="qr-code" class="w-4 h-4"></i> Show QR Code
         </button>
-        <a href="" id="open-link-anchor" target="_blank" class="w-full">
-          <button class="w-full inline-flex items-center justify-center font-medium rounded-xl text-sm px-5 py-3 bg-surface-200 hover:bg-surface-300 border border-surface-400 gap-2">
-            <i data-lucide="external-link" class="w-4 h-4"></i> Open Link
-          </button>
+        <a href="" id="open-link-anchor" target="_blank" class="btn-secondary w-full">
+          <i data-lucide="external-link" class="w-4 h-4"></i> Open Link
         </a>
-        <a href="#/create" class="w-full">
-          <button class="w-full inline-flex items-center justify-center font-medium rounded-xl text-sm px-5 py-3 bg-brand-500 hover:bg-brand-600 text-white shadow-glow-sm gap-2">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Create Another
-          </button>
+        <a href="#/create" class="btn-primary w-full">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i> Create Another
         </a>
       </div>
     </div>
@@ -3170,7 +2993,7 @@ function renderSuccessPage(code) {
       container.classList.add('springy-bounce');
       setTimeout(() => container.classList.remove('springy-bounce'), 400);
     }
-    document.getElementById('copy-code-text').innerText = '✓ Copied to clipboard';
+    document.getElementById('copy-code-text').innerText = 'âœ“ Copied to clipboard';
     document.getElementById('copy-code-icon').setAttribute('data-lucide', 'check');
     lucide.createIcons();
     setTimeout(() => {
@@ -3188,7 +3011,7 @@ function renderSuccessPage(code) {
       container.classList.add('springy-bounce');
       setTimeout(() => container.classList.remove('springy-bounce'), 400);
     }
-    document.getElementById('copy-link-text').innerText = '✓ Copied to clipboard';
+    document.getElementById('copy-link-text').innerText = 'âœ“ Copied to clipboard';
     document.getElementById('copy-link-icon').setAttribute('data-lucide', 'check');
     lucide.createIcons();
     setTimeout(() => {
@@ -3229,41 +3052,165 @@ function renderSuccessPage(code) {
   }
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 13. Join/Retrieve Page
 function renderJoinPage() {
   appContainer.innerHTML = `
-    <div class="max-w-md w-full mx-auto animate-fade-in flex flex-col gap-6">
+    <div class="max-w-md w-full mx-auto animate-fade-in flex flex-col gap-6 py-4">
       <div class="text-center">
-        <h1 class="text-2xl md:text-3xl font-extrabold text-primary tracking-tight">Retrieve Paste</h1>
-        <p class="text-sm text-secondary mt-1">Enter the short code or paste the shared link.</p>
+        <h1 class="text-2xl md:text-3xl font-bold text-primary tracking-tight">Retrieve Paste</h1>
+        <p class="text-sm text-secondary mt-1.5">Enter a 4–8 character code or paste a Pastely link.</p>
       </div>
 
-      <div id="join-error" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2.5">
-        <i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+      <div id="join-error" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-[var(--status-danger)] text-sm flex items-start gap-2.5">
+        <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
         <div id="join-error-text"></div>
       </div>
 
-      <form id="join-form">
-        <div class="glass-card noise-overlay rounded-2xl p-6 md:p-8 flex flex-col gap-5">
-          <div class="flex flex-col gap-1.5">
-            <label class="text-xs font-semibold text-secondary tracking-wider uppercase ml-1">Share Code or URL</label>
-            <div class="relative">
-              <input type="text" id="join-input" placeholder="e.g. N7KP or full URL..." class="input-base uppercase tracking-wide placeholder:normal-case placeholder:font-normal pr-11" autofocus required />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-muted">
-                <i data-lucide="key-round" class="w-4 h-4"></i>
-              </span>
-            </div>
-            <span class="text-[10px] text-muted ml-1">
-              You can paste the entire link containing the decryption key to open it instantly.
-            </span>
-          </div>
-
-          <button type="submit" class="w-full inline-flex items-center justify-center font-bold rounded-xl text-base py-4 bg-brand-500 hover:bg-brand-600 text-white shadow-glow gap-2 transition-colors">
-            Open Paste <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
+      <form id="join-form" class="flex flex-col gap-6">
+        <div class="flex flex-col items-center gap-2">
+          <input
+            type="text"
+            id="join-input"
+            maxlength="120"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Share code or Pastely URL"
+            placeholder="CODE"
+            class="w-full bg-transparent border-0 border-b-2 border-default focus:border-[var(--brand-primary)] outline-none text-center font-mono text-3xl sm:text-4xl font-bold tracking-[0.22em] uppercase text-primary placeholder:text-muted/40 py-3 transition-colors"
+            autofocus
+            required
+          />
+          <span class="text-xs text-muted text-center">
+            Accepts 4–8 character codes or full Pastely URLs
+          </span>
         </div>
+
+        <button type="submit" id="join-submit-btn" class="btn-primary w-full">
+          Open Paste <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
       </form>
     </div>
   `;
@@ -3273,33 +3220,171 @@ function renderJoinPage() {
   const errorDiv = document.getElementById('join-error');
   const errorText = document.getElementById('join-error-text');
 
+  function showJoinError(msg) {
+    errorText.innerText = msg;
+    errorDiv.classList.remove('hidden');
+    input.classList.remove('animate-shake');
+    void input.offsetWidth;
+    input.classList.add('animate-shake');
+  }
+
+  input.addEventListener('input', () => {
+    const raw = input.value;
+    if (!raw.includes('/view/') && !raw.includes('http')) {
+      input.value = raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 8);
+    }
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     errorDiv.classList.add('hidden');
 
     const value = input.value.trim();
-    if (!value) return;
+    if (!value) {
+      showJoinError('Please enter a 4–8 character share code.');
+      return;
+    }
 
     if (value.includes('/view/')) {
       const parts = value.split('/view/');
-      const codeAndHash = parts[1];
-      if (codeAndHash) {
-        window.location.hash = `#/view/${codeAndHash}`;
+      if (parts[1]) {
+        window.location.hash = `#/view/${parts[1]}`;
         return;
       }
     }
 
-    const validation = validateCustomCode(value);
+    const normalized = value.toUpperCase();
+    const validation = validateCustomCode(normalized);
     if (!validation.isValid) {
-      errorText.innerText = validation.error;
-      errorDiv.classList.remove('hidden');
+      showJoinError(validation.error);
       return;
     }
 
-    window.location.hash = `#/view/${value.toUpperCase()}`;
+    window.location.hash = `#/view/${normalized}`;
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 14. Decrypt / View Page
@@ -3432,7 +3517,7 @@ function renderDecryptedPaste(paste, decryptedText, code) {
       container.classList.add('springy-bounce');
       setTimeout(() => container.classList.remove('springy-bounce'), 400);
     }
-    document.getElementById('copy-paste-text').innerText = '✓ Copied to clipboard';
+    document.getElementById('copy-paste-text').innerText = 'âœ“ Copied to clipboard';
     document.getElementById('copy-paste-icon').setAttribute('data-lucide', 'check');
     lucide.createIcons();
     setTimeout(() => {
@@ -3454,6 +3539,127 @@ function renderDecryptedPaste(paste, decryptedText, code) {
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderKeyPrompt(paste, code) {
@@ -3537,6 +3743,127 @@ function renderKeyPrompt(paste, code) {
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderViewError(errCode) {
@@ -3544,7 +3871,7 @@ function renderViewError(errCode) {
     appContainer.innerHTML = `
       <div class="max-w-md w-full mx-auto text-center animate-fade-in">
         <div class="glass-card noise-overlay rounded-2xl flex flex-col items-center gap-6 p-8 border border-surface/50">
-          <div class="text-4xl">🔍</div>
+          <div class="text-4xl">ðŸ”</div>
           <div>
             <h1 class="text-xl font-bold text-primary">We couldn't find that code.</h1>
             <p class="text-xs text-secondary leading-relaxed mt-2">
@@ -3599,6 +3926,127 @@ function renderViewError(errCode) {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 15. History Page
@@ -3608,20 +4056,18 @@ function renderHistoryPage() {
   let listHtml = '';
   if (historyList.length === 0) {
     listHtml = `
-      <div class="glass-card noise-overlay rounded-2xl flex flex-col items-center justify-center text-center p-12 gap-5 border border-surface-300">
-        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-200 text-muted">
-          <i data-lucide="calendar" class="w-6 h-6"></i>
+      <div class="terminal-surface flex flex-col items-center justify-center text-center p-10 sm:p-12 gap-5">
+        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-subtle border border-default text-muted">
+          <i data-lucide="clock" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="text-lg font-bold text-primary">No past pastes found</h3>
+          <h3 class="text-lg font-semibold text-primary">No past pastes found</h3>
           <p class="text-sm text-secondary mt-1 max-w-sm mx-auto leading-relaxed">
             Pastes you create on this browser will be listed here, complete with keys and deletion controls.
           </p>
         </div>
-        <a href="#/create">
-          <button class="inline-flex items-center justify-center font-semibold rounded-xl text-sm px-5 py-3 bg-brand-500 hover:bg-brand-600 text-white shadow-glow-sm">
-            Create First Paste
-          </button>
+        <a href="#/create" class="btn-primary">
+          Create First Paste
         </a>
       </div>
     `;
@@ -3632,17 +4078,17 @@ function renderHistoryPage() {
           const expired = item.expiresAt && item.expiresAt < Date.now();
           const expiresText = item.expiresAt ? `Expires: ${new Date(item.expiresAt).toLocaleDateString()}` : 'Never';
           return `
-            <div class="glass-card noise-overlay rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 md:p-6 hover:border-brand-500/20 transition-all ${expired ? 'opacity-50 pointer-events-none' : ''}">
-              <div class="flex flex-col gap-1 text-left">
+            <div class="terminal-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 md:p-6 hover:border-strong transition-colors">
+              <div class="flex flex-col gap-1 text-left ${expired ? 'opacity-60' : ''}">
                 <div class="flex items-center gap-2">
-                  <span class="font-bold text-sm tracking-wide text-brand-400 uppercase font-mono bg-brand-500/5 px-2 py-0.5 rounded border border-brand-500/10">
+                  <span class="font-bold text-sm tracking-wide text-brand uppercase font-mono bg-[var(--brand-tint)] px-2 py-0.5 rounded">
                     ${item.code}
                   </span>
-                  <h3 class="font-bold text-primary text-base">${item.title || 'Untitled Paste'}</h3>
-                  ${expired ? '<span class="badge py-0.5 px-2 rounded-full bg-surface-300 text-xs font-semibold">Expired</span>' : ''}
+                  <h3 class="font-semibold text-primary text-base">${item.title || 'Untitled Paste'}</h3>
+                  ${expired ? '<span class="py-0.5 px-2 rounded-full bg-subtle text-muted text-xs font-medium">Expired</span>' : ''}
                 </div>
 
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary mt-1">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary mt-1 tabular-nums">
                   <span class="flex items-center gap-1.5">
                     <i data-lucide="clock" class="w-3.5 h-3.5 text-muted"></i> Created: ${new Date(item.createdAt).toLocaleDateString()}
                   </span>
@@ -3654,15 +4100,13 @@ function renderHistoryPage() {
 
               <!-- Actions -->
               <div class="flex items-center gap-2 sm:self-center">
-                <button onclick="copyLinkFromHistory('${item.shareUrl}', this)" class="bg-surface-200 border border-surface-300 inline-flex items-center justify-center font-semibold rounded-xl text-xs px-3 py-2 gap-1.5 hover:bg-surface-300 text-primary">
+                <button onclick="copyLinkFromHistory('${item.shareUrl}', this)" class="btn-secondary text-xs ${expired ? 'opacity-50 pointer-events-none' : ''}">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Link
                 </button>
-                <a href="${item.shareUrl}" target="_blank">
-                  <button class="bg-surface-200 border border-surface-300 inline-flex items-center justify-center font-semibold rounded-xl text-xs px-3 py-2 gap-1.5 hover:bg-surface-300 text-primary">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open
-                  </button>
+                <a href="${item.shareUrl}" target="_blank" class="btn-secondary text-xs ${expired ? 'opacity-50 pointer-events-none' : ''}">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open
                 </a>
-                <button onclick="deletePasteFromHistory('${item.code}', '${item.deleteToken}', this)" class="text-red-400 hover:text-red-500 hover:bg-red-500/10 inline-flex items-center justify-center font-semibold rounded-xl text-xs px-3 py-2 gap-1.5">
+                <button onclick="deletePasteFromHistory('${item.code}', '${item.deleteToken}', this)" class="text-[var(--status-danger)] hover:bg-red-500/10 inline-flex items-center justify-center font-semibold rounded-lg text-xs px-3 py-2 min-h-[44px] gap-1.5 transition-colors">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
                 </button>
               </div>
@@ -3694,36 +4138,197 @@ function renderHistoryPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // History actions
 window.copyLinkFromHistory = async (url, btn) => {
   await copyToClipboard(url);
-  const textSpan = btn.querySelector('span') || btn;
-  const originalHtml = btn.innerHTML;
-  btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Copied`;
+  if (btn._copyTimer) clearTimeout(btn._copyTimer);
+  if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
+  btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-[var(--status-success)]"></i> Copied`;
   lucide.createIcons();
-  setTimeout(() => {
-    btn.innerHTML = originalHtml;
+  btn._copyTimer = setTimeout(() => {
+    btn.innerHTML = btn.dataset.originalHtml;
     lucide.createIcons();
-  }, 2000);
+    btn._copyTimer = null;
+  }, 1500);
 };
 
 window.deletePasteFromHistory = async (code, deleteToken, btn) => {
-  if (confirm('Are you sure you want to delete this paste from the cloud? This action is permanent.')) {
-    btn.disabled = true;
-    btn.innerText = 'Deleting...';
-    try {
-      await fetch(`${API_BASE}/api/paste/${code}`, {
-        method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${deleteToken}` }
-      });
-    } catch (e) {
-      console.error(e);
-    } finally {
-      removeHistoryEntry(code);
+  if (btn.dataset.deleting === 'true') return;
+
+  if (btn.dataset.confirm !== 'true') {
+    btn.dataset.confirm = 'true';
+    btn.dataset.originalHtml = btn.innerHTML;
+    btn.setAttribute('aria-label', 'Confirm delete');
+    btn.innerHTML = `<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Confirm?`;
+    lucide.createIcons();
+    btn._confirmTimer = setTimeout(() => {
+      if (btn.dataset.confirm === 'true') {
+        delete btn.dataset.confirm;
+        btn.removeAttribute('aria-label');
+        btn.innerHTML = btn.dataset.originalHtml;
+        lucide.createIcons();
+      }
+    }, 3000);
+    return;
+  }
+
+  if (btn._confirmTimer) clearTimeout(btn._confirmTimer);
+  btn.dataset.deleting = 'true';
+  btn.disabled = true;
+  btn.innerText = 'Deleting...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/paste/${code}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${deleteToken}` }
+    });
+    if (!res.ok) throw new Error('Delete failed');
+
+    const row = btn.closest('.terminal-surface');
+    removeHistoryEntry(code);
+    if (row) {
+      row.classList.add('row-exit');
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        renderHistoryPage();
+      };
+      row.addEventListener('animationend', finish, { once: true });
+      setTimeout(finish, 180);
+    } else {
       renderHistoryPage();
     }
+  } catch (e) {
+    console.error(e);
+    delete btn.dataset.deleting;
+    delete btn.dataset.confirm;
+    btn.disabled = false;
+    btn.innerHTML = btn.dataset.originalHtml || 'Delete';
+    lucide.createIcons();
   }
 };
 
@@ -3798,6 +4403,127 @@ function renderFeaturesPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderSecurityPage() {
@@ -3953,6 +4679,127 @@ function renderSecurityPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderFAQPage() {
@@ -3980,9 +4827,9 @@ function renderFAQPage() {
       </div>
 
       <div class="flex flex-col gap-5">
-        ${faqs.map(faq => `
-          <div class="glass-card noise-overlay rounded-2xl p-6 border border-surface-300 flex flex-col gap-2">
-            <h3 class="text-base font-bold text-primary">❓ ${faq.q}</h3>
+        ${faqs.map((faq, i) => `
+          <div class="glass-card noise-overlay rounded-2xl p-6 border border-surface-300 flex flex-col gap-2 faq-in-view" style="transition-delay: ${Math.min(i * 45, 225)}ms">
+            <h3 class="text-base font-bold text-primary flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-brand flex-shrink-0"></i><span>${faq.q}</span></h3>
             <p class="text-sm text-secondary leading-relaxed mt-1">${faq.a}</p>
           </div>
         `).join('')}
@@ -3990,6 +4837,144 @@ function renderFAQPage() {
     </div>
   `;
   lucide.createIcons();
+  const faqCards = document.querySelectorAll('.faq-in-view');
+  if (faqCards.length) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      faqCards.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      faqCards.forEach(el => obs.observe(el));
+    }
+  }
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderFeedbackPage() {
@@ -4102,6 +5087,127 @@ function renderFeedbackPage() {
   });
 
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderSupportPage() {
@@ -4117,8 +5223,7 @@ function renderSupportPage() {
       <div>
         <h1 class="text-3xl font-extrabold text-primary tracking-tight">Support Pastely</h1>
         <p class="text-sm text-secondary mt-2 max-w-md mx-auto leading-relaxed">
-          Pastely is completely free, does not show ads, and does not track you.
-          Help us keep the servers running and the project active!
+          If you really wanna support, please DM me on Telegram.
         </p>
       </div>
 
@@ -4147,17 +5252,138 @@ function renderSupportPage() {
           <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i> Fast & 100% Secure Transaction
         </div>
         <p class="text-xs text-secondary leading-relaxed max-w-md">
-          Donations are processed externally and securely using Ko-fi. We never collect billing or payment information.
+          Please support by directly contacting me using my Telegram link.
         </p>
-        <a href="https://ko-fi.com/flashbutlegendary" target="_blank" class="w-full">
+        <a href="https://t.me/flashbutlegendary" target="_blank" rel="noopener noreferrer" class="w-full">
           <button class="w-full inline-flex items-center justify-center font-bold rounded-xl text-base py-4 bg-amber-500 hover:bg-amber-600 text-white shadow-glow">
-            Buy Me a Coffee on Ko-fi
+            Contact on Telegram
           </button>
         </a>
       </div>
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 15. About Page
@@ -4246,6 +5472,127 @@ function renderAboutPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 16. Privacy Policy Page
@@ -4302,6 +5649,127 @@ function renderPrivacyPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 16b. Terms of Service Page
@@ -4353,6 +5821,127 @@ function renderTermsPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 function renderNotFoundPage() {
@@ -4382,6 +5971,127 @@ function renderNotFoundPage() {
     </div>
   `;
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
+}
+
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
 }
 
 // 17. Theme switcher
@@ -4392,17 +6102,22 @@ const themeIcon = document.getElementById('theme-icon');
 const themeIconMobile = document.getElementById('theme-icon-mobile');
 
 function initTheme() {
-  const saved = localStorage.getItem('theme') || 'dark';
+  const saved = localStorage.getItem('theme') || 'light';
   setTheme(saved);
 }
 
 function setTheme(theme) {
+  const html = document.documentElement;
   if (theme === 'light') {
+    html.classList.remove('dark');
+    html.classList.add('light');
     body.classList.remove('dark');
     body.classList.add('light');
     themeIcon.setAttribute('data-lucide', 'moon');
     themeIconMobile.setAttribute('data-lucide', 'moon');
   } else {
+    html.classList.remove('light');
+    html.classList.add('dark');
     body.classList.remove('light');
     body.classList.add('dark');
     themeIcon.setAttribute('data-lucide', 'sun');
@@ -4410,24 +6125,168 @@ function setTheme(theme) {
   }
   localStorage.setItem('theme', theme);
   lucide.createIcons();
+  if (typeof window.initMidnightNetwork === 'function') {
+    window.initMidnightNetwork();
+  }
 }
 
-themeToggle.addEventListener('click', () => {
-  const isLight = body.classList.contains('light');
-  setTheme(isLight ? 'dark' : 'light');
-});
+function initLivingNetwork() {
+  const canvas = document.getElementById('living-network-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
-themeToggleMobile.addEventListener('click', () => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let width = 0;
+  let height = 0;
+
+  const nodes = [
+    { rx: 0.12, ry: 0.22 },
+    { rx: 0.22, ry: 0.72 },
+    { rx: 0.85, ry: 0.25 },
+    { rx: 0.88, ry: 0.76 },
+    { rx: 0.50, ry: 0.12 },
+    { rx: 0.50, ry: 0.88 }
+  ];
+
+  const links = [
+    [0, 4], [4, 2], [0, 1], [1, 5], [5, 3], [2, 3], [0, 2], [1, 3]
+  ];
+
+  const particles = links.map((link, i) => ({
+    link,
+    t: (i * 0.17) % 1,
+    speed: 0.0008 + (i % 3) * 0.00025
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function quadPoint(p0, cp, p1, t) {
+    const inv = 1 - t;
+    return {
+      x: inv * inv * p0.x + 2 * inv * t * cp.x + t * t * p1.x,
+      y: inv * inv * p0.y + 2 * inv * t * cp.y + t * t * p1.y
+    };
+  }
+
+  function draw(now) {
+    if (!document.getElementById('living-network-canvas')) {
+      if (rafId) cancelAnimationFrame(rafId);
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.body.classList.contains('light');
+    const lineAlpha = isLight ? 0.09 : 0.12;
+    const nodeAlpha = isLight ? 0.22 : 0.30;
+    const particleAlpha = isLight ? 0.45 : 0.65;
+
+    // Subtle 14s ambient blue radial wave
+    const wave = 0.5 + 0.5 * Math.sin((now || 0) / 2200);
+    const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, Math.max(width, height) * 0.55);
+    grad.addColorStop(0, `rgba(59, 130, 246, ${(isLight ? 0.03 : 0.05) + wave * 0.02})`);
+    grad.addColorStop(1, 'rgba(59, 130, 246, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    const pts = nodes.map(n => ({ x: n.rx * width, y: n.ry * height }));
+
+    // Delicate curved connections
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(59, 130, 246, ${lineAlpha})`;
+    links.forEach(([a, b], idx) => {
+      const p0 = pts[a];
+      const p1 = pts[b];
+      const cp = {
+        x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+        y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+      };
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.quadraticCurveTo(cp.x, cp.y, p1.x, p1.y);
+      ctx.stroke();
+    });
+
+    // Subtle device nodes
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59, 130, 246, ${nodeAlpha})`;
+      ctx.fill();
+    });
+
+    // Slow-moving data particles along curves
+    if (!reducedMotion) {
+      particles.forEach((pt, idx) => {
+        pt.t = (pt.t + pt.speed) % 1;
+        const p0 = pts[pt.link[0]];
+        const p1 = pts[pt.link[1]];
+        const cp = {
+          x: (p0.x + p1.x) * 0.5 + (idx % 2 === 0 ? 30 : -30),
+          y: (p0.y + p1.y) * 0.5 + (idx % 2 === 0 ? -25 : 25)
+        };
+        const pos = quadPoint(p0, cp, p1, pt.t);
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(96, 165, 250, ${particleAlpha})`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  draw(0);
+}
+
+let themeTransitionTimer = null;
+function toggleThemeWithTransition() {
+  const html = document.documentElement;
+  if (themeTransitionTimer) clearTimeout(themeTransitionTimer);
+  html.classList.add('theme-transitioning');
   const isLight = body.classList.contains('light');
   setTheme(isLight ? 'dark' : 'light');
-});
+  themeTransitionTimer = setTimeout(() => {
+    html.classList.remove('theme-transitioning');
+    themeTransitionTimer = null;
+  }, 200);
+}
+
+themeToggle.addEventListener('click', toggleThemeWithTransition);
+themeToggleMobile.addEventListener('click', toggleThemeWithTransition);
 
 // 18. Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 
+function closeMobileMenu() {
+  mobileMenu.classList.add('hidden');
+  mobileMenuBtn.setAttribute('aria-expanded', 'false');
+}
+
 mobileMenuBtn.addEventListener('click', () => {
-  mobileMenu.classList.toggle('hidden');
+  const isHidden = mobileMenu.classList.toggle('hidden');
+  mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+});
+
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMobileMenu);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+    closeMobileMenu();
+    mobileMenuBtn.focus();
+  }
 });
 
 // 19. Support modal actions
